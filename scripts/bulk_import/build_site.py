@@ -1349,6 +1349,7 @@ def build_all(now=None, prune_expired=False, posts_override=None):
         '<p class="hindi" lang="hi">सत्यापित सरकारी नौकरी, परीक्षा परिणाम, प्रवेश पत्र, उत्तर कुंजी और सरकारी योजनाओं की सटीक जानकारी</p>'
         f'<p class="launch">{len(active_posts)} verified active notices &amp; service guides + {len(schemes)} Sarkari Yojana entries · Updated {now_date.isoformat()}</p>'
         f'<div class="ticker"><strong>LIVE UPDATES — ताज़ा अपडेट:</strong> {ticker_links}</div>'
+        '<p><a class="notice-btn" href="./assets/reported-updates.html">Latest Reported Updates — नई सूचनाएँ (Sarkari Result)</a></p>'
         f'<div class="highlight-grid">{hl_html}</div>'
         f"{rte_html}"
         '<div class="quick-links">'
