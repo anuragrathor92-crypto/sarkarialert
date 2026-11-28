@@ -1,214 +1,63 @@
 <!doctype html>
-<html lang="hi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Sarkari Alert — Admin Panel (No-Code CMS)</title>
-  <style>
-    body{font-family:system-ui,-apple-system,sans-serif;max-width:1050px;margin:0 auto;padding:16px;background:#f8fafc;color:#0f172a}
-    .card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:16px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-    input,select{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box}
-    .btn{padding:9px 16px;border:none;border-radius:6px;background:#1d4ed8;color:#fff;font-weight:600;cursor:pointer}
-    .btn-sm{padding:4px 10px;border:none;border-radius:5px;background:#0f172a;color:#fff;cursor:pointer}
-    table{width:100%;border-collapse:collapse;font-size:0.92rem}
-    th,td{border:1px solid #e2e8f0;padding:8px;text-align:left}
-    th{background:#f1f5f9}
-  </style>
-</head>
-<body>
-  <p><a href="../">← Sarkari Alert Home</a> | <a href="../tools/">Student Tools</a></p>
-  <h1>Sarkari Alert — Admin Panel (बिना कोडिंग पोस्ट जोड़ें / एडिट करें)</h1>
-  <div class="card">
-    <label><strong>GitHub Personal Access Token</strong> (सिर्फ़ आपके ब्राउज़र में सेव होता है, कोड में नहीं):</label>
-    <div style="display:flex;gap:8px;margin-top:6px">
-      <input id="gh-token" type="password" placeholder="github_pat_... या ghp_...">
-      <button id="save-token-btn" class="btn" type="button">Save Token</button>
-    </div>
-    <p id="admin-status" style="font-weight:600;margin-top:8px"></p>
-  </div>
-
-  <div class="card">
-    <h2>नई पोस्ट जोड़ें या पुरानी एडिट करें</h2>
-    <form id="post-form">
-      <div class="grid">
-        <div><label>Post ID (slug)</label><input id="f-id" placeholder="ssc-cgl-2026" required></div>
-        <div><label>Title (भर्ती का नाम)</label><input id="f-title" placeholder="SSC CGL Recruitment 2026" required></div>
-        <div><label>Category</label>
-          <select id="f-cat">
-            <option value="latest-jobs">Latest Jobs</option>
-            <option value="results">Results</option>
-            <option value="admit-card">Admit Card</option>
-            <option value="answer-key">Answer Key</option>
-            <option value="admission">Admission</option>
-            <option value="scholarship">Scholarship</option>
-            <option value="exam-date">Exam Dates</option>
-            <option value="upcoming-jobs">Upcoming Jobs</option>
-          </select>
-        </div>
-        <div><label>Department (विभाग)</label><input id="f-dept" placeholder="Staff Selection Commission"></div>
-        <div><label>Last Date (YYYY-MM-DD)</label><input id="f-last" placeholder="2026-12-31"></div>
-        <div><label>Direct Apply Link (URL)</label><input id="f-apply" placeholder="https://ssc.gov.in/"></div>
-        <div><label>Official Website (URL)</label><input id="f-official" placeholder="https://ssc.gov.in/"></div>
-        <div><label>Official Notification PDF (URL)</label><input id="f-pdf" placeholder="https://.../notice.pdf"></div>
-        <div><label>Eligibility (योग्यता — हिंदी/English)</label><input id="f-elig" placeholder="Graduate / 12th Pass"></div>
-      </div>
-      <div style="margin-top:12px"><button class="btn" type="submit">Save &amp; Publish to GitHub</button></div>
-    </form>
-  </div>
-
-  <div class="card">
-    <h2>मौजूदा पोस्ट (खोजें और Edit करें)</h2>
-    <input id="admin-search" placeholder="नौकरी, विभाग या कैटेगरी से खोजें..." style="margin-bottom:10px">
-    <div style="overflow-x:auto">
-      <table>
-        <thead><tr><th>Title / ID</th><th>Category</th><th>Last Date</th><th>Apply Link</th><th>Action</th></tr></thead>
-        <tbody id="post-list"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Giscus (फ्री छात्र कमेंट बॉक्स) सेटअप</h2>
-    <p>हर पोस्ट के नीचे फ्री कमेंट बॉक्स चालू करने के लिए अपनी GitHub रिपॉजिटरी की Settings में <strong>Discussions</strong> ऑन करें और <a href="https://giscus.app/" target="_blank" rel="noopener">giscus.app</a> से अपनी रिपॉजिटरी कनेक्ट करें।</p>
-  </div>
-
-  <script>
-(function () {
-  "use strict";
-  var REPO = "anuragrathor92-crypto/sarkarialert";
-  var FILE_PATH = "data/posts.json";
-  var posts = [];
-  var fileSha = "";
-
-  var tokenEl = document.getElementById("gh-token");
-  var statusEl = document.getElementById("admin-status");
-  var listEl = document.getElementById("post-list");
-  var searchEl = document.getElementById("admin-search");
-
-  if (localStorage.getItem("sa_gh_token")) {
-    tokenEl.value = localStorage.getItem("sa_gh_token");
-  }
-
-  function setStatus(msg, isErr) {
-    statusEl.textContent = msg;
-    statusEl.style.color = isErr ? "#b91c1c" : "#15803d";
-  }
-
-  function loadPublicPreview() {
-    fetch("../data/posts.json?t=" + Date.now())
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (data) {
-        posts = Array.isArray(data) ? data : (data.posts || []);
-        renderList();
-        setStatus("लाइव डेटा लोड हो गया: कुल " + posts.length + " पोस्ट।", false);
-      })
-      .catch(function () { setStatus("डेटा लोड नहीं हो सका।", true); });
-  }
-
-  function renderList() {
-    var q = (searchEl.value || "").trim().toLowerCase();
-    var filtered = posts.filter(function (p) {
-      if (!q) return true;
-      return ((p.title || "") + " " + (p.department || "") + " " + (p.category || "") + " " + (p.id || "")).toLowerCase().indexOf(q) !== -1;
-    }).slice(0, 60);
-
-    listEl.innerHTML = filtered.map(function (p) {
-      return '<tr><td><strong>' + (p.title || p.id) + '</strong><br><small>' + (p.id || "") + '</small></td>' +
-        '<td>' + (p.category || "") + '</td>' +
-        '<td>' + (p.lastDate || "—") + '</td>' +
-        '<td>' + (p.applyUrl ? '<a href="' + p.applyUrl + '" target="_blank" rel="noopener">Apply Link</a>' : '—') + '</td>' +
-        '<td><button class="btn-sm" data-edit="' + (p.id || "") + '">Edit</button></td></tr>';
-    }).join("");
-
-    listEl.querySelectorAll("[data-edit]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-edit");
-        var p = posts.find(function (x) { return x.id === id; });
-        if (!p) return;
-        document.getElementById("f-id").value = p.id || "";
-        document.getElementById("f-title").value = p.title || "";
-        document.getElementById("f-cat").value = p.category || "latest-jobs";
-        document.getElementById("f-dept").value = p.department || "";
-        document.getElementById("f-last").value = p.lastDate || "";
-        document.getElementById("f-apply").value = p.applyUrl || "";
-        document.getElementById("f-official").value = p.officialUrl || "";
-        document.getElementById("f-pdf").value = p.notificationUrl || "";
-        document.getElementById("f-elig").value = p.eligibilityHi || p.eligibility || "";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    });
-  }
-
-  document.getElementById("save-token-btn").addEventListener("click", function () {
-    var tok = tokenEl.value.trim();
-    if (!tok) { localStorage.removeItem("sa_gh_token"); setStatus("टोकन हटा दिया गया।", false); return; }
-    localStorage.setItem("sa_gh_token", tok);
-    setStatus("टोकन इस ब्राउज़र में सुरक्षित सेव हो गया।", false);
-  });
-
-  searchEl.addEventListener("input", renderList);
-
-  document.getElementById("post-form").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var tok = tokenEl.value.trim();
-    if (!tok) { setStatus("कृपया पहले ऊपर अपना GitHub Token डालें।", true); return; }
-    localStorage.setItem("sa_gh_token", tok);
-
-    var id = document.getElementById("f-id").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-    var title = document.getElementById("f-title").value.trim();
-    if (!id || !title) { setStatus("ID और Title अनिवार्य हैं।", true); return; }
-
-    var rec = {
-      id: id,
-      title: title,
-      category: document.getElementById("f-cat").value,
-      department: document.getElementById("f-dept").value.trim() || "Government Department",
-      lastDate: document.getElementById("f-last").value.trim(),
-      applyUrl: document.getElementById("f-apply").value.trim(),
-      officialUrl: document.getElementById("f-official").value.trim() || document.getElementById("f-apply").value.trim(),
-      notificationUrl: document.getElementById("f-pdf").value.trim(),
-      eligibilityHi: document.getElementById("f-elig").value.trim(),
-      applyLinkType: document.getElementById("f-apply").value.trim() ? "DIRECT_APPLICATION_FORM" : "GENERAL_RECRUITMENT_PORTAL",
-      verifiedOn: new Date().toISOString().slice(0, 10)
-    };
-
-    setStatus("GitHub पर सेव किया जा रहा है...", false);
-    fetch("https://api.github.com/repos/" + REPO + "/contents/" + FILE_PATH, {
-      headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json" }
-    })
-      .then(function (r) { if (!r.ok) throw new Error("GitHub Auth/Read error: " + r.status); return r.json(); })
-      .then(function (meta) {
-        fileSha = meta.sha;
-        var decoded = decodeURIComponent(escape(atob(meta.content.replace(/\n/g, ""))));
-        var rawObj = JSON.parse(decoded);
-        var arr = Array.isArray(rawObj) ? rawObj : (rawObj.posts || []);
-        var idx = arr.findIndex(function (x) { return x.id === id; });
-        if (idx >= 0) {
-          arr[idx] = Object.assign({}, arr[idx], rec);
-        } else {
-          arr.unshift(rec);
-        }
-        var outJson = Array.isArray(rawObj) ? JSON.stringify(arr, null, 2) : JSON.stringify(Object.assign({}, rawObj, { posts: arr }), null, 2);
-        var b64 = btoa(unescape(encodeURIComponent(outJson + "\n")));
-        return fetch("https://api.github.com/repos/" + REPO + "/contents/" + FILE_PATH, {
-          method: "PUT",
-          headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
-          body: JSON.stringify({ message: "Admin Panel update: " + id, content: b64, sha: fileSha })
-        });
-      })
-      .then(function (r) { if (!r.ok) throw new Error("GitHub Save error: " + r.status); return r.json(); })
-      .then(function () {
-        setStatus("सफलतापूर्वक सेव हो गया! GitHub Actions 3 मिनट में लाइव अपडेट कर देगा।", false);
-        loadPublicPreview();
-      })
-      .catch(function (err) { setStatus("त्रुटि: " + err.message, true); });
-  });
-
-  loadPublicPreview();
-})();
-
-  </script>
-</body>
-</html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sarkari Alert — Manual Post</title>
+<style>body{font:16px system-ui,sans-serif;background:#f8fafc;color:#172033;max-width:950px;margin:auto;padding:18px}section{background:#fff;padding:20px;border:1px solid #cbd5e1;border-radius:12px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}label{display:block;font-weight:600}input:not([type=checkbox]),textarea,select{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #94a3b8;border-radius:5px;margin:5px 0 12px}button{padding:10px 16px;background:#921638;color:white;border:0;border-radius:6px;cursor:pointer}button:disabled{opacity:.5}a{color:#164e9a}#status{white-space:pre-wrap}small{color:#475569}</style></head>
+<body><p><a href="../">Sarkari Alert Home</a> · <a href="https://github.com/anuragrathor92-crypto/sarkarialert/actions">Automatic workflow / logs</a></p>
+<h1>Manual Posting — मैनुअल पोस्ट</h1><p>Automatic publishing continues separately. Submit a source-reviewed new post to the existing approval queue. GitHub save is not proof of live publication.</p>
+<section><h2>1. GitHub access</h2><label>Fine-grained token (only this repository, Contents read/write)<input type="password" id="token" autocomplete="off" placeholder="Token — this tab only"></label><small>Token is never stored in browser storage or sent anywhere except GitHub API. Do not paste Gemini keys here. Close the tab when finished.</small></section>
+<section><h2>2. Verified new post</h2><form id="form">
+<div class="grid">
+<label>Post ID / slug<input name="id" required pattern="[a-z0-9][a-z0-9-]{2,90}" placeholder="ssc-example-2026"></label>
+<label>Category<select name="category"><option value="latest-jobs">Latest Jobs</option><option value="results">Results</option><option value="admit-card">Admit Card</option><option value="answer-key">Answer Key</option><option value="admission">Admission</option><option value="yojana">Sarkari Yojana</option><option value="scholarship">Scholarship</option><option value="exam-date">Exam Date</option><option value="upcoming-jobs">Upcoming Jobs</option><option value="10th-iti">10th / ITI Jobs</option><option value="documents">Documents</option><option value="syllabus">Syllabus</option><option value="outsourcing">Outsourcing</option></select></label>
+<label>Title (English)<input name="title" required></label><label>Title (Hindi)<input name="titleHi" required></label>
+<label>Department<input name="department" required></label><label>Notice ID / official reference<input name="noticeId" required></label>
+<label>Official website<input name="officialUrl" type="url" required></label><label>Official notice / PDF URL<input name="notificationUrl" type="url" required></label>
+<label>Application / action URL (not for schemes)<input name="applyUrl" type="url"></label><label>Application start (if applicable)<input name="startDate" type="date"></label>
+<label>Exact deadline (IST, if applicable)<input name="deadline" type="datetime-local"></label><label>Vacancies (as stated)<input name="vacancies"></label>
+<label>Qualification (English)<input name="qualification"></label><label>Eligibility (Hindi)<input name="eligibilityHi"></label>
+<label>Fee / शुल्क (as stated)<input name="fee"></label><label>Reviewer name<input name="reviewedBy" required></label></div>
+<label>Summary (English)<textarea name="summaryEn" required rows="3"></textarea></label><label>Summary (Hindi)<textarea name="summaryHi" required rows="3"></textarea></label>
+<label>Official facts (one per line: label | value)<textarea name="facts" required rows="5" placeholder="Notice ID | 01/2026"></textarea></label>
+<p><label><input type="checkbox" name="factsChecked" required> मैंने मूल आधिकारिक सूचना से सभी तथ्य और लिंक जाँचे हैं।</label></p>
+<p><label><input type="checkbox" name="applyChecked"> नौकरी के लिए आवेदन लिंक और खुली आवेदन अवधि वास्तव में जाँची है।</label></p>
+<button id="submit" type="submit">Submit reviewed post / Publish queue</button>
+</form><p id="status" role="status" aria-live="polite"></p><p><a id="live" hidden target="_blank" rel="noopener">Open post on live site (verify after deployment)</a></p></section>
+<section><h2>3. Existing posts</h2><p>For safe corrections, review the existing record and use a separate validated update; this form never silently overwrites published posts.</p><label>Search<input id="search" placeholder="Title or ID"></label><ul id="list"></ul></section>
+<script>
+"use strict";
+try { localStorage.removeItem("sa_gh_token"); } catch (_) {}
+const repo="anuragrathor92-crypto/sarkarialert", api="https://api.github.com/repos/"+repo+"/contents/", queue="data/import_approved.json";
+const form=document.getElementById("form"), status=document.getElementById("status"), submit=document.getElementById("submit"), live=document.getElementById("live");
+const jobCats=new Set(["latest-jobs","10th-iti","outsourcing"]);
+function msg(t){status.textContent=t}
+function normalized(t){return String(t||"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"")}
+function decode(s){return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0))))}
+function encode(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj,null,2)+"\n");let s="";for(const n of bytes)s+=String.fromCharCode(n);return btoa(s)}
+async function gh(path,token,opts={}){const r=await fetch(api+path,{...opts,cache:"no-store",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"}});if(!r.ok)throw Error("GitHub HTTP "+r.status);return r.json()}
+function isHttps(v){try{return new URL(v).protocol==="https:"}catch(_){return false}}
+function istDate(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+form.addEventListener("submit",async ev=>{
+ ev.preventDefault();live.hidden=true;const token=document.getElementById("token").value.trim();if(!token){msg("Enter repository token.");return}
+ const f=new FormData(form),get=k=>String(f.get(k)||"").trim(),cat=get("category"),job=jobCats.has(cat),today=istDate();
+ const deadline=get("deadline")?get("deadline")+":00+05:30":"", apply=get("applyUrl"), start=get("startDate");
+ if(![get("officialUrl"),get("notificationUrl"),...(apply?[apply]:[])].every(isHttps)){msg("Use HTTPS official URLs only.");return}
+ if(cat==="yojana"&&apply){msg("Scheme posts cannot have separate application buttons.");return}
+ if(deadline&&Date.parse(deadline)<=Date.now()){msg("Deadline has passed.");return}
+ if(job&&(!apply||!start||start>today||!deadline||!f.has("applyChecked")||!get("vacancies")||!get("qualification"))){msg("Open jobs require verified apply link, start, exact deadline, vacancies and qualification.");return}
+ const rows=get("facts").split(/\r?\n/).filter(x=>x.trim()).map(x=>{const i=x.indexOf("|");return i<1?[]:[x.slice(0,i).trim(),x.slice(i+1).trim()]});
+ if(!rows.length||rows.some(r=>r.length!==2||!r[0]||!r[1])){msg("Enter facts as label | value, one per line.");return}
+ const p={id:get("id"),category:cat,title:get("title"),titleHi:get("titleHi"),department:get("department"),noticeId:get("noticeId"),officialUrl:get("officialUrl"),notificationUrl:get("notificationUrl"),summary:get("summaryHi")+" / "+get("summaryEn"),summaryHi:get("summaryHi"),summaryEn:get("summaryEn"),qualification:get("qualification"),eligibilityHi:get("eligibilityHi"),vacancies:get("vacancies"),startDate:start,lastDate:deadline.slice(0,10),deadline,rows:[...rows,...(get("fee")?[["Fee / शुल्क",get("fee")]]:[])],approved:true,officialFactsChecked:true,reviewedBy:get("reviewedBy"),reviewedOn:today,source:"manual-review",...(job?{applyUrl:apply,applyLinkChecked:true,applicationStatus:"OPEN",applyLinkType:"GENERAL_RECRUITMENT_PORTAL"}:apply?{actionUrl:apply}:{})};
+ submit.disabled=true;msg("Checking queue and existing records…");
+ try{
+ const [q,db,schemes]=await Promise.all([gh(queue+"?ref=main",token),gh("data/posts.json?ref=main",token),gh("data/schemes_directory.json?ref=main",token)]);
+ const obj=decode(q.content), existing=[...decode(db.content).posts,...decode(schemes.content).records,...obj.posts];
+ if(existing.some(x=>x.id===p.id||normalized(x.title)===normalized(p.title)||(x.noticeId===p.noticeId&&normalized(x.department)===normalized(p.department))))throw Error("Duplicate or existing record; not overwritten.");
+ obj.posts.push(p);
+ await gh(queue,token,{method:"PUT",body:JSON.stringify({message:"Queue manually reviewed notice: "+p.id,content:encode(obj),sha:q.sha,branch:"main"})});
+ msg("Saved to review queue. NOT LIVE YET. Check GitHub Actions and open the live post after deployment. Any server-side rejection must be corrected.");
+ live.href="../posts/"+encodeURIComponent(p.id)+"/";live.hidden=false;
+ }catch(e){msg("Not submitted: "+e.message+". Check permissions / queue; retry after refreshing if there is a conflict.")}
+ finally{submit.disabled=false}
+});
+let posts=[];function render(){const q=document.getElementById("search").value.toLowerCase(),list=document.getElementById("list");list.replaceChildren();for(const p of posts.filter(p=>String(p.title+" "+p.id).toLowerCase().includes(q)).slice(0,100)){if(!/^[a-z0-9][a-z0-9-]{2,90}$/.test(p.id))continue;const li=document.createElement("li"),a=document.createElement("a");a.textContent=p.title||p.id;a.href="../posts/"+encodeURIComponent(p.id)+"/";li.append(a);list.append(li)}}
+document.getElementById("search").addEventListener("input",render);fetch("../data/posts.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{posts=d.posts||[];render()}).catch(()=>{document.getElementById("list").textContent="Public data could not be loaded."});
+</script></body></html>
