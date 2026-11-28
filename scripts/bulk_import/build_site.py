@@ -53,7 +53,7 @@ def e(val):
 
 
 def bilingual(en, hi):
-    return f'{e(en)} — <span lang="hi">{e(hi)}</span>'
+    return e(en)
 
 
 def category_label(slug):
