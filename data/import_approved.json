@@ -1,1 +1,87 @@
-{"posts": []}
+{
+  "posts": [
+    {
+      "approved": true,
+      "officialFactsChecked": true,
+      "reviewedBy": "Official source review",
+      "reviewedOn": "2026-11-28",
+      "type": "official-notice",
+      "noticeDate": "2026-11-27",
+      "id": "ctet-december-2026-exam-city",
+      "title": "CTET December 2026 Exam City Intimation",
+      "category": "admit-card",
+      "department": "CBSE",
+      "noticeId": "CTET December 2026 City Intimation 27 November",
+      "officialUrl": "https://ctet.nic.in/",
+      "notificationUrl": "https://ctet.nic.in/view-centre-city-for-ctet-dec-2026/",
+      "summary": "CBSE ने 27 नवंबर को दिसंबर 2026 CTET परीक्षा शहर देखने की सुविधा उपलब्ध कराई। यह प्रवेश पत्र नहीं है। / CBSE has made examination city information available for the December 2026 CTET. This is not the admit card.",
+      "rows": [
+        [
+          "Update / सूचना",
+          "Examination city / परीक्षा शहर"
+        ],
+        [
+          "Published / जारी",
+          "27 November 2026"
+        ],
+        [
+          "Candidate action / अभ्यर्थी",
+          "Use the official CTET city information page / आधिकारिक CTET पेज खोलें"
+        ]
+      ],
+      "extraLinks": [
+        [
+          "Official examination city information / परीक्षा शहर",
+          "https://ctet.nic.in/view-centre-city-for-ctet-dec-2026/"
+        ]
+      ]
+    },
+    {
+      "approved": true,
+      "officialFactsChecked": true,
+      "reviewedBy": "Official source review",
+      "reviewedOn": "2026-11-28",
+      "type": "official-notice",
+      "noticeDate": "2026-11-27",
+      "id": "jee-main-2027-session-1-correction",
+      "title": "JEE Main 2027 Session 1 Correction – 29 November Deadline",
+      "category": "admission",
+      "department": "NTA",
+      "noticeId": "NTA JEE Main Session 1 correction notice 27 November 2026",
+      "officialUrl": "https://jeemain.nta.nic.in/",
+      "notificationUrl": "https://nta.ac.in/Download/Notice/Notice_20261127125048.pdf",
+      "startDate": "2026-11-27",
+      "lastDate": "2026-11-29",
+      "deadline": "2026-11-29T23:50:00+05:30",
+      "summary": "पहले से पंजीकृत JEE Main 2027 सत्र 1 अभ्यर्थी 29 नवंबर रात 11:50 तक अनुमत विवरण सुधार सकते हैं। नया पंजीकरण नहीं है। / Registered candidates may correct permitted fields until 29 November, 11:50 PM IST. This is not fresh registration.",
+      "rows": [
+        [
+          "Correction period / सुधार अवधि",
+          "27–29 November 2026"
+        ],
+        [
+          "Deadline / अंतिम समय",
+          "29 November 2026, 11:50 PM IST"
+        ],
+        [
+          "Fee / शुल्क",
+          "Additional fee if applicable / लागू होने पर अतिरिक्त शुल्क"
+        ],
+        [
+          "Permitted fields / अनुमत बदलाव",
+          "See Annexure I of official notice / आधिकारिक सूचना का Annexure I देखें"
+        ],
+        [
+          "Examination / परीक्षा",
+          "20–24 and 28 January 2027"
+        ]
+      ],
+      "extraLinks": [
+        [
+          "Official correction window / सुधार लिंक",
+          "https://jeemain.nta.nic.in/link/jee-main-2027-session-1-application-correction-window/"
+        ]
+      ]
+    }
+  ]
+}
