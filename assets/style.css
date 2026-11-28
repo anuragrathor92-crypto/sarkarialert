@@ -542,3 +542,21 @@ footer p { margin-bottom: 0; }
   .highlight-grid, .panels { grid-template-columns: 1fr; }
   .logo { width: 40px; height: 40px; font-size: 18px; }
 }
+
+/* Clean directory layout: preserve all routes and application status controls. */
+body{background:#fff;color:#222;font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;background:#fff;box-shadow:none}
+.brand{background:#a60936;border-radius:0;text-align:center}
+.brand>a{justify-content:center}
+nav{background:#222;border-radius:0;gap:0}
+nav a{border-radius:0}
+main>h1{text-align:center;font-size:22px}
+.highlight-card,.panel,.detail-box,.quick-links a{border-radius:0;box-shadow:none}
+.panels{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.panel{border:1px solid #a60936}
+.panel h2,.detail-bar{background:#a60936;color:#fff;border-radius:0}
+.panel li{font-size:15px;line-height:1.5}
+.panel li>a{color:#0645ad;text-decoration:underline;font-weight:400}
+.panel .more{font-weight:bold}
+@media(max-width:850px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.panels{grid-template-columns:1fr}.brand>a{flex-wrap:wrap}}
