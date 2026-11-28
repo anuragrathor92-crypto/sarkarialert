@@ -1,6 +1,95 @@
 {
   "posts": [
     {
+      "approved": true,
+      "officialFactsChecked": true,
+      "reviewedBy": "Official source review",
+      "reviewedOn": "2026-11-28",
+      "type": "official-notice",
+      "noticeDate": "2026-11-27",
+      "id": "jee-main-2027-session-1-correction",
+      "title": "JEE Main 2027 Session 1 Correction – 29 November Deadline",
+      "category": "admission",
+      "department": "NTA",
+      "noticeId": "NTA JEE Main Session 1 correction notice 27 November 2026",
+      "officialUrl": "https://jeemain.nta.nic.in/",
+      "notificationUrl": "https://nta.ac.in/Download/Notice/Notice_20261127125048.pdf",
+      "startDate": "2026-11-27",
+      "lastDate": "2026-11-29",
+      "deadline": "2026-11-29T23:50:00+05:30",
+      "summary": "पहले से पंजीकृत JEE Main 2027 सत्र 1 अभ्यर्थी 29 नवंबर रात 11:50 तक अनुमत विवरण सुधार सकते हैं। नया पंजीकरण नहीं है। / Registered candidates may correct permitted fields until 29 November, 11:50 PM IST. This is not fresh registration.",
+      "rows": [
+        [
+          "Correction period / सुधार अवधि",
+          "27–29 November 2026"
+        ],
+        [
+          "Deadline / अंतिम समय",
+          "29 November 2026, 11:50 PM IST"
+        ],
+        [
+          "Fee / शुल्क",
+          "Additional fee if applicable / लागू होने पर अतिरिक्त शुल्क"
+        ],
+        [
+          "Permitted fields / अनुमत बदलाव",
+          "See Annexure I of official notice / आधिकारिक सूचना का Annexure I देखें"
+        ],
+        [
+          "Examination / परीक्षा",
+          "20–24 and 28 January 2027"
+        ]
+      ],
+      "extraLinks": [
+        [
+          "Official correction window / सुधार लिंक",
+          "https://jeemain.nta.nic.in/link/jee-main-2027-session-1-application-correction-window/"
+        ]
+      ],
+      "verified": true,
+      "verifiedOn": "2026-11-28",
+      "publishedDate": "2026-11-29"
+    },
+    {
+      "approved": true,
+      "officialFactsChecked": true,
+      "reviewedBy": "Official source review",
+      "reviewedOn": "2026-11-28",
+      "type": "official-notice",
+      "noticeDate": "2026-11-27",
+      "id": "ctet-december-2026-exam-city",
+      "title": "CTET December 2026 Exam City Intimation",
+      "category": "admit-card",
+      "department": "CBSE",
+      "noticeId": "CTET December 2026 City Intimation 27 November",
+      "officialUrl": "https://ctet.nic.in/",
+      "notificationUrl": "https://ctet.nic.in/view-centre-city-for-ctet-dec-2026/",
+      "summary": "CBSE ने 27 नवंबर को दिसंबर 2026 CTET परीक्षा शहर देखने की सुविधा उपलब्ध कराई। यह प्रवेश पत्र नहीं है। / CBSE has made examination city information available for the December 2026 CTET. This is not the admit card.",
+      "rows": [
+        [
+          "Update / सूचना",
+          "Examination city / परीक्षा शहर"
+        ],
+        [
+          "Published / जारी",
+          "27 November 2026"
+        ],
+        [
+          "Candidate action / अभ्यर्थी",
+          "Use the official CTET city information page / आधिकारिक CTET पेज खोलें"
+        ]
+      ],
+      "extraLinks": [
+        [
+          "Official examination city information / परीक्षा शहर",
+          "https://ctet.nic.in/view-centre-city-for-ctet-dec-2026/"
+        ]
+      ],
+      "verified": true,
+      "verifiedOn": "2026-11-28",
+      "publishedDate": "2026-11-29"
+    },
+    {
       "id": "upsc-cse-2027-upcoming",
       "title": "UPSC Civil Services (IAS / IPS) Prelims 2027 – Notification on 13 January 2027",
       "category": "upcoming-jobs",
@@ -5224,62 +5313,6 @@
       "applyInstructions": "सीधा आवेदन लिंक उपलब्ध है: ऊपर दिए हरे बटन पर क्लिक करके BPCL (Special Recruitment Drive for PwBDs) के ऑनलाइन आवेदन फ़ॉर्म पर पंजीकरण व शुल्क भुगतान 2026-11-29 से पहले पूरा करें।"
     },
     {
-      "id": "upessc-up-tgt-2026",
-      "title": "UPESSC UP TGT Teacher Recruitment 2026 (Advt. 07/2026) – 17,735 Posts",
-      "category": "latest-jobs",
-      "department": "UPESSC",
-      "qualification": "Graduate",
-      "noticeId": "UPESSC/07/2026",
-      "vacancies": 17735,
-      "startDate": "2026-10-23",
-      "lastDate": "2026-11-28",
-      "deadline": "2026-11-28T23:59:00+05:30",
-      "notificationUrl": "https://upessc.up.gov.in/Notice/47ad-baf9-4893-45ef-1f16.pdf",
-      "applyUrl": "https://apply.upessc.org/",
-      "officialUrl": "https://upessc.up.gov.in/",
-      "summary": "उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC) ने प्रशिक्षित स्नातक शिक्षक (TGT) के 17,735 पदों (विज्ञापन 07/2026) की अंतिम तिथि 28 नवंबर 2026 तक बढ़ाई है।",
-      "rows": [
-        [
-          "Advertisement No.",
-          "07/2026"
-        ],
-        [
-          "Total vacancies",
-          "17,735 Trained Graduate Teacher (TGT) Posts"
-        ],
-        [
-          "Extended last date",
-          "28 November 2026 (Correction up to 30 Nov 2026)"
-        ],
-        [
-          "Exam dates",
-          "23 & 24 December 2026"
-        ],
-        [
-          "Application fee",
-          "General/OBC/EWS: ₹1,000; SC/ST: ₹500; PH/Divyang: ₹300"
-        ],
-        [
-          "Age limit (as on 01 Jul 2026)",
-          "21 – 62 years (relaxation per UP govt rules)"
-        ],
-        [
-          "Eligibility",
-          "Graduation in relevant subject + B.Ed or equivalent + Mandatory UPESSC OTR"
-        ]
-      ],
-      "verified": true,
-      "verifiedOn": "2026-11-26",
-      "publishedDate": "2026-11-26",
-      "applicationStatus": "OPEN",
-      "type": "official-notice",
-      "applyLinkType": "GENERAL_RECRUITMENT_PORTAL",
-      "locationLocality": "Prayagraj",
-      "locationRegion": "Uttar Pradesh",
-      "eligibilityHi": "न्यूनतम योग्यता: Graduate। आयु सीमा व आरक्षण शर्तें UPESSC के आधिकारिक विज्ञापन (UPESSC/07/2026) में सत्यापित करें।",
-      "applyInstructions": "आधिकारिक सामान्य भर्ती पोर्टल से आवेदन करें: पोर्टल खुलने पर विज्ञापन संख्या UPESSC/07/2026 चुनें, OTR/पंजीकरण लॉगिन करें और 2026-11-28 तक आवेदन सबमिट करें।"
-    },
-    {
       "id": "rrb-ntpc-ug-cbtst-admit-card-2026",
       "title": "Railway RRB NTPC (10+2 UG) CEN 07/2025 CBTST Typing Admit Card 2026",
       "category": "admit-card",
@@ -7746,7 +7779,8 @@
     "goa-shipyard-non-executive-09-2026",
     "haryana-htet-2026",
     "powergrid-trainee-engineer-electronics-gate-2026",
-    "upsssc-je-electrical-2026"
+    "upsssc-je-electrical-2026",
+    "upessc-up-tgt-2026"
   ],
-  "archivedExpiredCount": 8
+  "archivedExpiredCount": 9
 }
