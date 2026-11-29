@@ -1,49 +1,9 @@
 {
   "schemaVersion": 1,
   "site": "https://anuragrathor92-crypto.github.io/sarkarialert/",
-  "generatedOn": "2026-11-29T19:07:41+05:30",
-  "count": 232,
+  "generatedOn": "2026-11-30T03:26:34+05:30",
+  "count": 228,
   "records": [
-    {
-      "title": "JEE Main 2027 Session 1 Correction – 29 November Deadline",
-      "category": "admission",
-      "department": "NTA",
-      "noticeId": "NTA JEE Main Session 1 correction notice 27 November 2026",
-      "publishedDate": "2026-11-29",
-      "verifiedOn": "2026-11-28",
-      "startDate": "2026-11-27",
-      "lastDate": "2026-11-29",
-      "deadline": "2026-11-29T23:50:00+05:30",
-      "summary": "पहले से पंजीकृत JEE Main 2027 सत्र 1 अभ्यर्थी 29 नवंबर रात 11:50 तक अनुमत विवरण सुधार सकते हैं। नया पंजीकरण नहीं है। / Registered candidates may correct permitted fields until 29 November, 11:50 PM IST. This is not fresh registration.",
-      "rows": [
-        [
-          "Correction period / सुधार अवधि",
-          "27–29 November 2026"
-        ],
-        [
-          "Deadline / अंतिम समय",
-          "29 November 2026, 11:50 PM IST"
-        ],
-        [
-          "Fee / शुल्क",
-          "Additional fee if applicable / लागू होने पर अतिरिक्त शुल्क"
-        ],
-        [
-          "Permitted fields / अनुमत बदलाव",
-          "See Annexure I of official notice / आधिकारिक सूचना का Annexure I देखें"
-        ],
-        [
-          "Examination / परीक्षा",
-          "20–24 and 28 January 2027"
-        ]
-      ],
-      "officialUrl": "https://jeemain.nta.nic.in/",
-      "notificationUrl": "https://nta.ac.in/Download/Notice/Notice_20261127125048.pdf",
-      "id": "jee-main-2027-session-1-correction",
-      "url": "https://anuragrathor92-crypto.github.io/sarkarialert/posts/jee-main-2027-session-1-correction/",
-      "verified": true,
-      "verificationPending": false
-    },
     {
       "title": "CTET December 2026 Exam City Intimation",
       "category": "admit-card",
@@ -4923,54 +4883,6 @@
       "verificationPending": false
     },
     {
-      "title": "AEES Teaching & Principal Recruitment 2026 (Advt. 01/2026) – 254 Posts",
-      "category": "latest-jobs",
-      "department": "AEES",
-      "qualification": "Graduate",
-      "eligibilityHi": "न्यूनतम योग्यता: Graduate। आयु सीमा व आरक्षण शर्तें AEES के आधिकारिक विज्ञापन (AEES/01/2026) में सत्यापित करें।",
-      "noticeId": "AEES/01/2026",
-      "publishedDate": "2026-11-26",
-      "verifiedOn": "2026-11-26",
-      "lastDate": "2026-11-29",
-      "deadline": "2026-11-29T23:59:00+05:30",
-      "vacancies": 254,
-      "summary": "परमाणु ऊर्जा शिक्षा संस्था (AEES) ने Principal, PGT, TGT, PRT, Librarian व Balvatika Teacher के 254 पदों की अंतिम तिथि 29 नवंबर 2026 तक बढ़ाई है।",
-      "locationLocality": "Mumbai",
-      "locationRegion": "Maharashtra",
-      "applyLinkType": "DIRECT_APPLICATION_FORM",
-      "applicationStatus": "OPEN",
-      "applyInstructions": "सीधा आवेदन लिंक उपलब्ध है: ऊपर दिए हरे बटन पर क्लिक करके AEES (AEES/01/2026) के ऑनलाइन आवेदन फ़ॉर्म पर पंजीकरण व शुल्क भुगतान 2026-11-29 से पहले पूरा करें।",
-      "rows": [
-        [
-          "Advertisement No.",
-          "01/2026"
-        ],
-        [
-          "Total vacancies",
-          "254 (Principal 4, VP 1, PGT 27, TGT 102, PRT 89, PRT Music 10, Librarian 13, Balvatika 8)"
-        ],
-        [
-          "Extended last date",
-          "29 November 2026 (11:59 PM)"
-        ],
-        [
-          "Application fee",
-          "UR/OBC/EWS: ₹1,000; SC/ST/PwD/ESM/All Women: ₹250"
-        ],
-        [
-          "Eligibility",
-          "12th/Graduate/PG + B.Ed/D.El.Ed/CTET per post; age limit cutoff 22 Nov 2026"
-        ]
-      ],
-      "officialUrl": "https://www.aees.gov.in/recruitment.html",
-      "notificationUrl": "https://www.aees.gov.in/DOCUMENTS/rv/1.%20AEES_Recruitment_Notice_01_2026_29.10.2026.pdf",
-      "id": "aees-teaching-recruitment-2026",
-      "url": "https://anuragrathor92-crypto.github.io/sarkarialert/posts/aees-teaching-recruitment-2026/",
-      "verified": true,
-      "applyUrl": "https://aees.onlineregistrationforms.com/#/home",
-      "verificationPending": false
-    },
-    {
       "title": "UPSSSC Cane Supervisor Mains Admit Card 2026 – 1,182 Posts (Exam 29 Nov)",
       "category": "admit-card",
       "department": "UPSSSC",
@@ -5003,60 +4915,6 @@
       "id": "upsssc-cane-supervisor-2026",
       "url": "https://anuragrathor92-crypto.github.io/sarkarialert/posts/upsssc-cane-supervisor-2026/",
       "verified": true,
-      "verificationPending": false
-    },
-    {
-      "title": "BPCL Special Recruitment Drive for PwBDs 2026",
-      "category": "latest-jobs",
-      "department": "BPCL",
-      "qualification": "Graduate / As per Post",
-      "eligibilityHi": "न्यूनतम योग्यता: Graduate / As per Post। आयु सीमा व आरक्षण शर्तें BPCL के आधिकारिक विज्ञापन (Special Recruitment Drive for PwBDs) में सत्यापित करें।",
-      "noticeId": "Special Recruitment Drive for PwBDs",
-      "publishedDate": "2026-11-26",
-      "verifiedOn": "2026-11-26",
-      "startDate": "2026-11-09",
-      "lastDate": "2026-11-29",
-      "deadline": "2026-11-29T23:59:00+05:30",
-      "vacancies": null,
-      "summary": "BPCL (केंद्रीय सार्वजनिक क्षेत्र) ने दिव्यांगजन विशेष भर्ती के लिए भर्ती विज्ञापन जारी किया है। यह PwBD विशेष भर्ती है। पदवार शैक्षिक योग्यता और मान्य दिव्यांगता श्रेणी की पुष्टि विज्ञापन से करें।",
-      "locationLocality": "Mumbai",
-      "locationRegion": "Maharashtra",
-      "applyLinkType": "DIRECT_APPLICATION_FORM",
-      "applicationStatus": "OPEN",
-      "applyLabel": "Official BPCL IBPS Apply Portal",
-      "applyInstructions": "सीधा आवेदन लिंक उपलब्ध है: ऊपर दिए हरे बटन पर क्लिक करके BPCL (Special Recruitment Drive for PwBDs) के ऑनलाइन आवेदन फ़ॉर्म पर पंजीकरण व शुल्क भुगतान 2026-11-29 से पहले पूरा करें।",
-      "rows": [
-        [
-          "विज्ञापन / श्रेणी संख्या",
-          "Special Recruitment Drive for PwBDs"
-        ],
-        [
-          "पद का नाम",
-          "दिव्यांगजन विशेष भर्ती"
-        ],
-        [
-          "कुल रिक्तियाँ",
-          "देखें आधिकारिक विज्ञापन"
-        ],
-        [
-          "आवेदन तिथियाँ",
-          "2026-11-09 से 2026-11-29"
-        ],
-        [
-          "शैक्षिक योग्यता व शर्तें",
-          "यह PwBD विशेष भर्ती है। पदवार शैक्षिक योग्यता और मान्य दिव्यांगता श्रेणी की पुष्टि विज्ञापन से करें।"
-        ],
-        [
-          "आवेदन माध्यम",
-          "ऑनलाइन आवेदन"
-        ]
-      ],
-      "officialUrl": "https://www.ibps.in/index.php/recruitment/",
-      "notificationUrl": "https://ibpsreg.ibps.in/bpcljul26/index.php?stat=0",
-      "id": "bpcl-pwbd-special-recruitment-2026",
-      "url": "https://anuragrathor92-crypto.github.io/sarkarialert/posts/bpcl-pwbd-special-recruitment-2026/",
-      "verified": true,
-      "applyUrl": "https://ibpsreg.ibps.in/bpcljul26/index.php?stat=0",
       "verificationPending": false
     },
     {
@@ -7038,41 +6896,6 @@
       "notificationUrl": "https://nta.ac.in/Download/Notice/Notice_20261114192445.pdf",
       "id": "nta-shreshta-2027",
       "url": "https://anuragrathor92-crypto.github.io/sarkarialert/posts/nta-shreshta-2027/",
-      "verified": true,
-      "verificationPending": false
-    },
-    {
-      "title": "NIFTEE 2027 Admission – Extended Registration Schedule",
-      "category": "admission",
-      "department": "NTA",
-      "qualification": "",
-      "publishedDate": "2026-11-24",
-      "verifiedOn": "2026-11-24",
-      "lastDate": "2026-11-29",
-      "deadline": "2026-11-29T23:59:59+05:30",
-      "summary": "फैशन टेक्नोलॉजी प्रवेश परीक्षा की आवेदन समय-सीमा बढ़ाई गई है।",
-      "rows": [
-        [
-          "Regular applications",
-          "Until 24 November 2026"
-        ],
-        [
-          "Late-fee applications",
-          "25–29 November 2026"
-        ],
-        [
-          "Correction",
-          "30 November – 2 December 2026"
-        ],
-        [
-          "Courses",
-          "UG, PG, NLEA, artisans and PhD programmes; see respective eligibility and fee rules."
-        ]
-      ],
-      "officialUrl": "https://exams.nta.nic.in/niftee/",
-      "notificationUrl": "https://nta.ac.in/Download/Notice/Notice_20261114165715.pdf",
-      "id": "nta-niftee-2027-extension",
-      "url": "https://anuragrathor92-crypto.github.io/sarkarialert/posts/nta-niftee-2027-extension/",
       "verified": true,
       "verificationPending": false
     },
