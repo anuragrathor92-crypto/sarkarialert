@@ -8,9 +8,8 @@ class BilingualCoreTests(unittest.TestCase):
         self.assertTrue(application_display({"applyLinkType":"DIRECT_APPLICATION_FORM","applyStatus":"VERIFICATION_PENDING"})[1])
     def test_category_label(self):
         label = category_label("latest-jobs")
-        self.assertIn("Latest Jobs", label)
-        self.assertIn('lang="hi"', label)
-        self.assertIn("नवीनतम सरकारी नौकरियाँ", label)
+        self.assertEqual(label, "Latest Jobs")
+        self.assertNotIn('lang="hi"', label)
     def test_pending_list(self):
         post = {"id":"example","title":"Example","category":"latest-jobs","applyUrl":"https://www.icmr.gov.in/apply","officialUrl":"https://www.icmr.gov.in/","applyLinkType":"VERIFICATION_PENDING"}
         output = render_item(post, "./")
