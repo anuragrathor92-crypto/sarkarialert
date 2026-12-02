@@ -9,6 +9,9 @@ const browser = await puppeteer.launch({
 });
 try {
   const page = await browser.newPage();
+  // A fresh response is required on repeated navigation; Chromium otherwise may revalidate to HTTP 304.
+  await page.setCacheEnabled(false);
+  await page.setBypassServiceWorker(true);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.setRequestInterception(true);
