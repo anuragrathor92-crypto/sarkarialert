@@ -133,7 +133,7 @@ jobs:
           python scripts/bulk_import/seo_audit.py --strict --output import-output/seo-report.json
       - name: Prepare optional free AI official notice drafts (review only)
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 5
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -145,7 +145,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-hin tesseract-ocr-eng
           pip install -q pdfplumber
           python scripts/bulk_import/ai_notice_drafts.py
       - name: Commit and push authorized updates to main
