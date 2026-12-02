@@ -31,6 +31,18 @@ def request_bytes(url, headers, limit, payload=None):
         raise ValueError("response_too_large")
     return raw
 
+def extract_scanned_preview(pdf, tmp):
+    """Bounded OCR preview of two pages; review evidence only, never automatic approval."""
+    prefix = Path(tmp) / "ocr"
+    subprocess.run(["pdftoppm", "-f", "1", "-l", "2", "-scale-to", "1600",
+                    "-png", str(pdf), str(prefix)], capture_output=True, timeout=25, check=True)
+    parts = []
+    for image in sorted(Path(tmp).glob("ocr-*.png"))[:2]:
+        result = subprocess.run(["tesseract", str(image), "stdout", "-l", "hin+eng"],
+                                capture_output=True, timeout=25, check=True)
+        parts.append(result.stdout.decode("utf-8", errors="replace"))
+    return "\n\n".join(parts)[:MAX_TEXT]
+
 def extract_pdf(url):
     if not official(url):
         raise ValueError("unapproved_source")
@@ -61,6 +73,11 @@ def extract_pdf(url):
             result = subprocess.run(["pdftotext", "-f", "1", "-l", "12", "-layout", str(pdf), "-"],
                                     capture_output=True, timeout=20, check=True)
             source = result.stdout.decode("utf-8", errors="replace")[:MAX_TEXT]
+        if len(source.strip()) < 100:
+            try:
+                source = extract_scanned_preview(pdf, tmp)
+            except (OSError, subprocess.SubprocessError):
+                raise ValueError("ocr_unavailable_or_failed")
     if len(source.strip()) < 100:
         raise ValueError("insufficient_text_or_scanned_pdf")
     return source
