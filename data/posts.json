@@ -4597,63 +4597,6 @@
       "applyInstructions": "आधिकारिक सामान्य भर्ती पोर्टल से आवेदन करें: पोर्टल खुलने पर विज्ञापन संख्या 173/2026 चुनें, OTR/पंजीकरण लॉगिन करें और 2026-12-02 तक आवेदन सबमिट करें।"
     },
     {
-      "id": "upsssc-inter-12th-level-2026",
-      "title": "UPSSSC Combined Lower Subordinate (10+2 / Inter Level) 2026 – 1,784 Posts",
-      "category": "latest-jobs",
-      "department": "UPSSSC",
-      "qualification": "10+2",
-      "noticeId": "26-Exam/2026",
-      "vacancies": 1784,
-      "noticeDate": "2026-10-16",
-      "startDate": "2026-11-10",
-      "lastDate": "2026-12-01",
-      "deadline": "2026-12-01T23:59:59+05:30",
-      "notificationUrl": "https://upsssc.gov.in/ViewPdf.aspx?A1uALP5dVk8G3ajXHXgxzRj3GO5Wz2DUNIJtsUuMY2I=",
-      "applyUrl": "https://upsssc.gov.in/",
-      "officialUrl": "https://upsssc.gov.in/",
-      "summary": "UPSSSC ने विज्ञापन संख्या 26-Exam/2026 के अंतर्गत इंटरमीडिएट (10+2) स्तरीय 1,784 पदों की मुख्य परीक्षा हेतु आवेदन आमंत्रित किए हैं।",
-      "rows": [
-        [
-          "Advertisement No.",
-          "26-Exam/2026"
-        ],
-        [
-          "Total vacancies",
-          "1,784 Posts"
-        ],
-        [
-          "Application window",
-          "10 November – 1 December 2026"
-        ],
-        [
-          "Fee & correction deadline",
-          "Up to 8 December 2026"
-        ],
-        [
-          "Application fee",
-          "₹25 (All categories)"
-        ],
-        [
-          "Eligibility",
-          "Valid UPSSSC PET 2025 scorecard + 10+2 (Intermediate) pass and post-specific rules"
-        ],
-        [
-          "Age limit (as on 01 Jul 2026)",
-          "18–40 years (21–30 years for select posts; relaxation per rules)"
-        ]
-      ],
-      "verified": true,
-      "verifiedOn": "2026-11-26",
-      "publishedDate": "2026-11-26",
-      "applicationStatus": "OPEN",
-      "type": "official-notice",
-      "applyLinkType": "GENERAL_RECRUITMENT_PORTAL",
-      "locationLocality": "Lucknow",
-      "locationRegion": "Uttar Pradesh",
-      "eligibilityHi": "न्यूनतम योग्यता: 10+2। आयु सीमा व आरक्षण शर्तें UPSSSC के आधिकारिक विज्ञापन (26-Exam/2026) में सत्यापित करें।",
-      "applyInstructions": "आधिकारिक सामान्य भर्ती पोर्टल से आवेदन करें: पोर्टल खुलने पर विज्ञापन संख्या 26-Exam/2026 चुनें, OTR/पंजीकरण लॉगिन करें और 2026-12-01 तक आवेदन सबमिट करें।"
-    },
-    {
       "id": "bssc-stenographer-admit-card-2026",
       "title": "Bihar BSSC Stenographer / Steno Typist Exam City & Admit Card 2026",
       "category": "admit-card",
@@ -7158,7 +7101,8 @@
     "du-tgt-assistant-teacher-primary-324-2026",
     "du-assistant-recruitment-325-2026",
     "du-hindi-translator-legal-assistant-326-2026",
-    "nta-shreshta-2027"
+    "nta-shreshta-2027",
+    "upsssc-inter-12th-level-2026"
   ],
-  "archivedExpiredCount": 22
+  "archivedExpiredCount": 23
 }
