@@ -9,6 +9,9 @@ const browser = await puppeteer.launch({
 });
 try {
   const page = await browser.newPage();
+  // A fresh response is required on repeated navigation; Chromium otherwise may revalidate to HTTP 304.
+  await page.setCacheEnabled(false);
+  await page.setBypassServiceWorker(true);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.setRequestInterception(true);
@@ -28,7 +31,9 @@ try {
   await page.setViewport({width: 1280, height: 800});
   await open('');
   const nav = await page.$eval('nav a[href$="tools/"]', a => a.textContent);
-  assert.ok(nav.includes('Student Tools') && nav.includes('विद्यार्थी उपयोगी उपकरण'));
+  assert.equal(nav.trim(), 'Student Tools');
+  const navText = await page.$eval('nav', el => el.textContent);
+  assert.ok(!/[\u0900-\u097F]/.test(navText), 'English-first navigation must have no untranslated Hindi labels');
   await open('category/latest-jobs/');
   const first = await page.$eval('li[data-post] a[href*="posts/"]', a => a.href);
   assert.ok(first.startsWith(base.href));
