@@ -1,35 +1,25 @@
 # Sarkari Alert — Final Task Status & Verification Tracker
 
-Last Updated: `2026-11-26 21:35 IST`
-Active Branch: `seo/advanced-seo-automation-2026-11-26` (PR #5 updated with 14 Independent Audit Corrections & awaiting merge approval into `main`; `main` merged PR #1 `c244cc3`, PR #2 `592cb9e`, PR #3 `7d1b108`, PR #4 `dc54f45`, Cloud Actions `7c50ecf`; Backup: `backup/main-2026-11-26`)
+Last Updated: `2026-12-03 23:52 IST`
+Active Feature Branch: `feat/google-sheets-apps-script` (branched from `origin/main` `4f1205f`)
 
-## Verified Local & Branch Metrics (PR #5 + 14 Audit Corrections)
-- **Active Verified Posts (`data/posts.json`):** `172` (`0` expired posts; includes **57 verified AVYAAN Excel jobs** + **1 live end-to-end auto-verified ICMR vacancy** `icmr-hqrs-new-de-icmr-rectt-sc-d-02-2026-rpce-2026`)
-  - `latest-jobs`: `98` (`99` active jobs total incl. `1` `outsourcing`: `DIRECT_APPLICATION_FORM=19`, `GENERAL_RECRUITMENT_PORTAL=76`, `VERIFICATION_PENDING=3`, `OFFLINE_POSTAL_FORM=1`) | `results`: `16` | `admit-card`: `14` | `admission`: `9` (incl. 3 Upcoming + UP RTE Monitor)
-  - `upcoming-jobs`: `8` | `documents`: `7` | `scholarship`: `6` | `answer-key`: `5` | `exam-date`: `5` | `syllabus`: `3` | `outsourcing`: `1` (+ `10th-iti` cross-tag)
-- **Government Schemes (`data/schemes_directory.json`):** **`67` verified schemes** (27 Central + all **28 States** + all **8 Union Territories** = `37` jurisdictions); **ZERO separate Apply buttons** (`applyUrl = 0`)
-- **Built Files (`build_site.py`):** `264` files (`259` HTML pages incl. `/sitemap/` + `sitemap.xml` + `robots.txt` + `feed.xml` + `data/seo_state.json`)
-- **Unit & Security Integrity Tests (`test_import.py`):** `16/16` tests passing (`OK`; covers `auto_verify.py`, `JobPosting` compliance, `sitemap.xml` `lastmod` stability, UP RTE strict SSL without `CERT_NONE`, Google RS256 JWT + Bing IndexNow)
-- **End-to-End Automated Pipeline Tested Locally:**
-  - `discover.py` (`438` candidates, UP RTE strict-SSL IPv4 check -> `NOTIFICATION_AWAITED` HTTP `200`, `officialDiscoveries` parser active)
-  - `auto_verify.py` (promoted `icmr-hqrs-new-de-icmr-rectt-sc-d-02-2026-rpce-2026` with live `%PDF` check + Hindi summary/eligibility; held `447` unverified/EOI/temporary records in `pending_review`)
-  - `publish.py --write --prune-expired` (`Changed files: 264`, `Skipped/rejected: 0`, `active posts: 172`)
-- **Technical SEO & Structured Data Audit (`seo_audit.py --strict`):**
-  - `259` HTML pages (`258` indexable, `404.html` = `noindex,follow`), `duplicateTitlesCount = 0`, `duplicateDescriptionsCount = 0`, `errors = 0`, `warnings = 0`
-  - Eligible valid `JobPosting` pages: **`98`** (full HTML description, verified `addressLocality`/`addressRegion`, actual `noticeDate`/`startDate` as `datePosted`, strict `directApply`; upcoming ICMR notice accurately uses `upcoming-jobs` / `Article` without premature `JobPosting`), expired/ineligible `JobPosting`s: **`0`**
-  - `sitemap.xml`: `258` URLs with real per-URL `<lastmod>` tracked in `data/seo_state.json` using substantive content fingerprints (`SITEMAP_REBUILD_DIFF = 0` on rebuild; `2` distinct `<lastmod>` dates); `feed.xml`: `40` latest items
-- **238-Record Live Link Audit (`audit-238-sources.json`):** `0` hard `404/410/422` errors in active `171` posts; 4 restricted portals verified (`mp-esb`: `UNSAFE_LEGACY_RENEGOTIATION_DISABLED`, `bhel` & `assam-rifles`: `200` locally / restricted on CI, `rrc-nr`: `403`).
+## Verified Current Metrics (`2026-12-03`, after expiry prune & IBPS 404 repair)
+- **Active Verified Posts (`data/posts.json`):** `137` (`0` expired active posts; `32` posts expired between `2026-11-27` and `2026-12-03` cleanly pruned & archived)
+- **Government Schemes (`data/schemes_directory.json`):** `67` verified schemes (Central + all **28 States** + all **8 Union Territories**; zero separate Apply buttons)
+- **Total Published Feed Records:** `204` (`137` active posts + `67` schemes in `data/public-search.json` and `data/sheets-feed.csv`)
+- **Unit & Security Integrity Tests:** `39` tests across `test_import.py`, `test_public_search.py`, `test_ai_notice_drafts.py`, `test_bilingual_core.py`, `test_priority_watch.py`, `test_ads_readiness.py`, and `test_sheets_sync.py` (`Ran 39 tests — OK`, `1` Node test skipped locally & passing on Ubuntu CI)
+- **Technical SEO Audit (`seo_audit.py --strict`):** `262` HTML pages (`224` indexable), `69` valid eligible `JobPosting` pages (`0` expired/ineligible `JobPosting`s), `0` duplicate titles/descriptions, `sitemap.xml` = `224` URLs (`6` distinct `<lastmod>` dates), `feed.xml` = `40` items, `0` errors
+- **Link Verification (`verify_links.py --check-internal`):**
+  - Internal HTML: `261` pages, `8,874` links, **`broken = 0`**
+  - External URLs: `269` URLs audited, `217` HTTP 2xx/3xx, **`external404 = 0`** (repaired `ibps-po-mt-xvi-main-result-2026` 404 -> verified `https://www.ibps.in/index.php/crp-updates/`), `badPDF = 0`, `3` restricted portals (`assam-rifles`, `rrc-nr`, `mp-esb`) kept on 2-hourly recheck
+- **Priority 15-Minute Official Watch (`priority_watch.py` + `.github/workflows/priority-watch.yml`):** Cron `3,18,33,48 * * * *`; live run checked `80` of `181` registered official endpoints (`BASELINE: 49`, `publishedPosts: 0` read-only change signal mode)
 
-## Completed Audit Corrections & Security Hygiene
-- [x] **End-to-End Automation (`auto_verify.py` + `discover.py` + `.github/workflows/bulk-import.yml`):** Automated official-source verification rule engine with `%PDF` header check, strict duplicate blocking, 24h closing buffer, temporary/EOI manual-review guard, and Hindi generation
-- [x] **End-to-End Real Vacancy Test:** Auto-discovered & verified live open ICMR notice (`ICMR/Rectt/Sc-D/02/2026-RPCell` Scientist-D at ICMR-NIRBI Kolkata, Last Date `2026-12-31`, official English + Hindi PDFs & `recruitment.icmr.org.in` portal) into `data/posts.json`
-- [x] **Google `JobPosting` Compliance:** Full HTML descriptions with eligibility & tabular details, verified Indian city/state `addressLocality` + `addressRegion`, real `noticeDate`/`startDate` `datePosted`, strict `directApply` (`true` only for the `19` direct forms; `false` for `76` general portals + `1` postal + `3` pending)
-- [x] **Real `sitemap.xml` `lastmod`:** Switched `update_sitemap_lastmod()` to substantive data fingerprints so wrapper/template builds never overwrite `<lastmod>` (`SITEMAP_REBUILD_DIFF = 0`)
-- [x] **UP RTE Strict SSL Monitor (`check_up_rte_monitor`):** IPv4-first strict TLS verification (`no CERT_NONE` / `no verify=False`) with official parent portal fallback (`basiceducation.up.gov.in`) -> `NOTIFICATION_AWAITED` (HTTP `200`)
-- [x] **99 Active Jobs Audited + Bilingual Coverage:** All `99` jobs classified by `applyLinkType` with Hindi `eligibilityHi`, post-specific `applyInstructions`, and Hindi summaries across previously English-only posts
-- [x] **GA4 (`G-K7T49V1PWN`), Bing IndexNow & Google Indexing API:** `google_indexing.py` RS256 JWT verified via OpenSSL cryptographic signature test; IndexNow expanded to all indexable updates (`240` URLs queued); secrets remain external in GitHub Actions
-- [x] **PR #6 Smart Search & Public JSON API Review + Fixes (`public_search.py`, `assets/smart-search.html`, `assets/smart-search.js`):** Merged `origin/main` (`734327b` + `570d6c3`) cleanly preserving all PR #5 SEO & GA4 features (`G-K7T49V1PWN` + consent controls added to `assets/smart-search.html`); fixed bidirectional Hindi/English synonyms (`railway`/`rrb`/`rrc`, `bank`, `police`, `kisan`, `up`, `upsc`, `ssc`) and strict `10th`/`ITI` qualification matching; verified `data/public-search.json` (`239` records, `0` expired, `0` leaked apply URLs) auto-regenerates inside `build_site.py` on every deployment
+## Google Sheets & Google Apps Script Integration (Free Tier)
+- **`scripts/bulk_import/sheets_sync.py`:** Automatically generates `data/sheets-feed.csv` (formula-injection-escaped UTF-8 CSV for Google Sheets `=IMPORTDATA(...)`) and `data/sheets-summary.json` on every `build_site.py` run; supports optional webhook push via `GOOGLE_APPS_SCRIPT_WEBHOOK_URL` (`AWAITING_AUTHORIZATION` safely when unset)
+- **`scripts/google_apps_script/Code.gs` + `appsscript.json` + `docs/GOOGLE_SHEETS_APPS_SCRIPT.md`:** Free Apps Script sync creating `Active_Updates`, `Sarkari_Yojana`, `Verification_Pending`, and `Sync_Log` tabs, custom Sheet menu, 15-minute free time-driven triggers, `doPost(e)` webhook handler, and optional 72-hour closing-soon digest
 
-## Pending Final Step (Awaiting Merge Approval & Post-Merge Verification)
-- [ ] **Merge PR #5 into `main` & Live Deployment Verification:** PR #6 is already merged (`734327b`) on `main`; PR #5 (`seo/advanced-seo-automation-2026-11-26`, synced cleanly with PR #6 + 14 audit fixes) awaits explicit user merge approval to merge into `main`, deploy via `actions/deploy-pages@v4`, and verify the live Smart Search page, `/data/public-search.json`, GA4 (`G-K7T49V1PWN`), new `ICMR` post, `JobPosting` JSON-LD, and `sitemap.xml`.
-- [ ] **Optional Owner Secrets & IDs:** Repository secrets `GOOGLE_INDEXING_SA_JSON` and `BING_INDEXNOW_KEY`, plus Bing `verificationMetaContent`, AdSense `publisherId` (`ca-pub-...`), and partner `referralUrl` values in `data/site_config.json` / `data/referrals.json`.
+## Pending PR Status (`2026-12-03`)
+- **PR #18 (`fix/manual-approved-posting`):** Merges cleanly with `origin/main`, CI passing (`Browser smoke tests` & `bulk-import` green); ready for owner merge
+- **PR #19 (`dev/english-clean-redesign-20261129`):** Removes simultaneous Hindi labels in `bilingual()` & nav, which conflicts with `AGENTS.md` Defect #3 (*Website must show Hindi AND English simultaneously*); recommend closing or revising without removing Hindi
+- **PR #20 (`fix/free-tools-verification-20261202`):** Synced with `origin/main` and `test_import.py` fixed (`35c2cf2`); `bulk-import` unit tests, internal links, and `seo_audit` now passing on CI (`Browser smoke tests` awaits PR #18 cache fix)
+- **Live Website Check (`https://anuragrathor92-crypto.github.io/sarkarialert/`):** Live `sitemap.xml` (`224` URLs HTTP `200`, `0` non-200), `robots.txt` (`200`), `feed.xml` (`200`), `assets/smart-search.html` (`200`), `assets/smart-search.js` (`200`), `data/public-search.json` (`200`, `204` records as of `2026-12-03T13:23:07+05:30`); awaiting merge of `feat/google-sheets-apps-script` to deploy `sheets-feed.csv`, `sheets-summary.json`, `ibps` 404 repair, and Dec-03 evening expiry cleanup live

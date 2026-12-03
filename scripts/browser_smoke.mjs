@@ -9,6 +9,8 @@ const browser = await puppeteer.launch({
 });
 try {
   const page = await browser.newPage();
+  await page.setCacheEnabled(false);
+  await page.setBypassServiceWorker(true);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.setRequestInterception(true);

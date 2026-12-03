@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T23:50:04+05:30",
+  "activePostsCount": 137,
+  "schemesCount": 67,
+  "totalPublishedRecords": 204,
+  "categoryCounts": {
+    "admission": 6,
+    "admit-card": 15,
+    "answer-key": 5,
+    "documents": 7,
+    "exam-date": 5,
+    "latest-jobs": 68,
+    "outsourcing": 1,
+    "results": 16,
+    "scholarship": 2,
+    "syllabus": 3,
+    "upcoming-jobs": 9,
+    "yojana": 67
+  },
+  "applyLinkTypeCounts": {
+    "DIRECT_APPLICATION_FORM": 21,
+    "GENERAL_RECRUITMENT_PORTAL": 49,
+    "OFFLINE_POSTAL_FORM": 1,
+    "PORTAL_OR_INFO": 62,
+    "VERIFICATION_PENDING": 4
+  },
+  "upRteMonitor": {
+    "status": "CHECK_ERROR",
+    "httpStatus": 0,
+    "checkedAt": "2026-12-03T13:20:11+05:30"
+  },
+  "priorityWatch": {},
+  "csvFeedUrl": "https://anuragrathor92-crypto.github.io/sarkarialert/data/sheets-feed.csv",
+  "jsonFeedUrl": "https://anuragrathor92-crypto.github.io/sarkarialert/data/public-search.json"
+}

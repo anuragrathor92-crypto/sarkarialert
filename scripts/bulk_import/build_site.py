@@ -1081,7 +1081,10 @@ def build_all(now=None, prune_expired=False, posts_override=None):
     scheme_meta = ensure_unique_seo_meta(schemes, is_scheme=True)
 
     from public_search import public_feed
+    from sheets_sync import build_sheets_csv, build_sheets_summary
     files["data/public-search.json"] = public_feed(active_posts, schemes, BASE, now)
+    files["data/sheets-feed.csv"] = build_sheets_csv(active_posts, schemes, BASE, now)
+    files["data/sheets-summary.json"] = build_sheets_summary(active_posts, schemes, monitors, now)
 
     # 1. Render all active non-scheme posts with unique meta & related internal links
     for p in active_posts:

@@ -151,13 +151,13 @@ jobs:
           python scripts/bulk_import/ai_notice_drafts.py
       - name: Commit and push authorized updates to main
         run: |
-          if [ -z "$(git status --porcelain --untracked-files=all -- index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/seo_state.json data/public-search.json)" ]; then
+          if [ -z "$(git status --porcelain --untracked-files=all -- index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/seo_state.json data/public-search.json data/sheets-feed.csv data/sheets-summary.json)" ]; then
             echo "No new approved records or site changes."
             exit 0
           fi
           git config user.name "Sarkari Alert Publisher"
           git config user.email "sarkarialert-bot@users.noreply.github.com"
-          git add index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/seo_state.json data/public-search.json
+          git add index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/seo_state.json data/public-search.json data/sheets-feed.csv data/sheets-summary.json
           if [ -f ads.txt ]; then git add ads.txt; fi
           git commit -m "Publish verified updates, SEO state, UP RTE monitor, and expiry cleanup"
           git pull --rebase origin main
@@ -229,13 +229,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Post-deploy SEO report & Google Indexing API / IndexNow sync
+      - name: Post-deploy SEO report & Google Indexing API / IndexNow / Sheets sync
         if: always() && steps.deployment.outcome == 'success'
         env:
           GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
           BING_INDEXNOW_KEY: ${{ secrets.BING_INDEXNOW_KEY }}
+          GOOGLE_APPS_SCRIPT_WEBHOOK_URL: ${{ secrets.GOOGLE_APPS_SCRIPT_WEBHOOK_URL }}
+          GOOGLE_APPS_SCRIPT_WEBHOOK_SECRET: ${{ secrets.GOOGLE_APPS_SCRIPT_WEBHOOK_SECRET }}
         run: |
           python scripts/bulk_import/google_indexing.py --submit --output import-output/indexing-queue.json
+          python scripts/bulk_import/sheets_sync.py --push --output import-output/sheets-sync.json || true
           if [ -n "$(git status --porcelain -- data/indexing_state.json)" ]; then
             git config user.name "Sarkari Alert Publisher"
             git config user.email "sarkarialert-bot@users.noreply.github.com"
