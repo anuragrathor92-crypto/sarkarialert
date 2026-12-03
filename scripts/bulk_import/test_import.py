@@ -112,14 +112,25 @@ class ImportTests(unittest.TestCase):
         self.assertIn("Non-Government", files["loans-and-cards/index.html"].replace("गैर-सरकारी", "Non-Government"))
         # Ensure UP RTE monitor is present
         self.assertIn("up-rte-admission-2027-28-monitor", files["category/admission/index.html"])
-        # Ensure zero empty categories (all 13 categories populated with verified entries)
+        # Ensure all categories render their verified records or an honest empty state
         for cat_slug in (
             "latest-jobs", "results", "admit-card", "answer-key", "admission",
             "yojana", "scholarship", "exam-date", "upcoming-jobs", "10th-iti",
             "documents", "syllabus", "outsourcing",
         ):
             self.assertIn(f"category/{cat_slug}/index.html", files)
-            self.assertIn("<li data-post", files[f"category/{cat_slug}/index.html"], f"Empty category: {cat_slug}")
+            html = files[f"category/{cat_slug}/index.html"]
+            expected = schemes if cat_slug == "yojana" else [
+                p for p in active if cat_slug in (p.get("category"), p.get("extraCategory"))
+            ]
+            if expected:
+                self.assertIn("<li data-post", html, f"Missing listings: {cat_slug}")
+                self.assertNotIn('<p class="empty"', html)
+                for post in expected:
+                    self.assertIn(f'../../posts/{post["id"]}/', html)
+            else:
+                self.assertNotIn("<li data-post", html)
+                self.assertIn('<p class="empty" lang="hi">अभी कोई सक्रिय सत्यापित अपडेट नहीं है।</p>', html)
         # Ensure all active jobs have official HTTPS apply/notification/official links
         posts_data = json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))["posts"]
         seen_ids = set()
