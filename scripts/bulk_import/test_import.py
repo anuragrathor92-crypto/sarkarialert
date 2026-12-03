@@ -89,7 +89,10 @@ class ImportTests(unittest.TestCase):
             self.assertTrue(s.get("eligibility"))
             self.assertTrue(s.get("benefit"))
             self.assertTrue(s.get("requiredDocuments"))
-        # Ensure all 6 previously added posts are present
+        # Ensure previously tracked posts remain active or are safely archived once expired
+        posts_meta = json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))
+        active_ids = {p["id"] for p in active}
+        archived_ids = set(posts_meta.get("archivedExpiredIds") or [])
         for pid in (
             "nta-cmat-2027",
             "nta-shreshta-2027",
@@ -98,21 +101,36 @@ class ImportTests(unittest.TestCase):
             "csir-net-december-2026-exam-date",
             "upsc-dental-surgeon-2026",
         ):
-            self.assertIn(f"posts/{pid}/index.html", files)
-            self.assertIn(pid, files["sitemap.xml"])
+            self.assertIn(pid, active_ids | archived_ids)
+            if pid in active_ids:
+                self.assertIn(f"posts/{pid}/index.html", files)
+                self.assertIn(pid, files["sitemap.xml"])
+            else:
+                self.assertNotIn(pid, files["sitemap.xml"])
         # Ensure separate referral page exists
         self.assertIn("loans-and-cards/index.html", files)
         self.assertIn("Non-Government", files["loans-and-cards/index.html"].replace("गैर-सरकारी", "Non-Government"))
         # Ensure UP RTE monitor is present
         self.assertIn("up-rte-admission-2027-28-monitor", files["category/admission/index.html"])
-        # Ensure zero empty categories (all 13 categories populated with verified entries)
+        # Ensure all categories render their verified records or an honest empty state
         for cat_slug in (
             "latest-jobs", "results", "admit-card", "answer-key", "admission",
             "yojana", "scholarship", "exam-date", "upcoming-jobs", "10th-iti",
             "documents", "syllabus", "outsourcing",
         ):
             self.assertIn(f"category/{cat_slug}/index.html", files)
-            self.assertIn("<li data-post", files[f"category/{cat_slug}/index.html"], f"Empty category: {cat_slug}")
+            html = files[f"category/{cat_slug}/index.html"]
+            expected = schemes if cat_slug == "yojana" else [
+                p for p in active if cat_slug in (p.get("category"), p.get("extraCategory"))
+            ]
+            if expected:
+                self.assertIn("<li data-post", html, f"Missing listings: {cat_slug}")
+                self.assertNotIn('<p class="empty"', html)
+                for post in expected:
+                    self.assertIn(f'../../posts/{post["id"]}/', html)
+            else:
+                self.assertNotIn("<li data-post", html)
+                self.assertIn('<p class="empty" lang="hi">अभी कोई सक्रिय सत्यापित अपडेट नहीं है।</p>', html)
         # Ensure all active jobs have official HTTPS apply/notification/official links
         posts_data = json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))["posts"]
         seen_ids = set()
@@ -150,13 +168,23 @@ class ImportTests(unittest.TestCase):
         # Ensure built disk HTML + sitemap have zero broken internal links
         internal = check_internal_links(ROOT)
         self.assertEqual(internal["broken"], [], f"Broken internal links on disk: {internal['broken']}")
-        # Ensure unverified portals (4 pending links) are marked Verification Pending rather than Apply Online
-        for pid in ("assam-rifles-technical-tradesman-2026", "bhel-engineer-supervisor-trainee-2026", "rrc-nr-apprentice-2026"):
+        # Ensure every pending-verification job apply button is rendered honestly as Verification Pending
+        from build_site import JOB_CATS
+        pending_tracked = [
+            p["id"]
+            for p in active
+            if p.get("category") in JOB_CATS
+            and p.get("applyUrl")
+            and (
+                p.get("applyStatus") == "VERIFICATION_PENDING"
+                or p.get("applyLinkType") == "VERIFICATION_PENDING"
+            )
+        ]
+        self.assertGreaterEqual(len(pending_tracked), 1)
+        for pid in pending_tracked:
             html_txt = files[f"posts/{pid}/index.html"]
             self.assertIn("Verification Pending", html_txt)
             self.assertIn("pending-btn", html_txt)
-        pending_tracked = [p["id"] for p in posts_data if p.get("applyStatus") == "VERIFICATION_PENDING" or p.get("linkStatus") == "VERIFICATION_PENDING"]
-        self.assertGreaterEqual(len(pending_tracked), 4)
         self.assertIn("JobPosting", files["posts/upsc-dental-surgeon-2026/index.html"])
         self.assertIn("feed.xml", files)
         self.assertIn("sitemap/index.html", files)

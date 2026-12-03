@@ -11,6 +11,8 @@ try {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
+  // Require fresh HTTP responses on repeated navigations; retain strict 200 checks.
+  await page.setCacheEnabled(false);
   await page.setRequestInterception(true);
   page.on('request', req => {
     const url = new URL(req.url());

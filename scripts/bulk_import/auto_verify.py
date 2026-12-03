@@ -1,5 +1,6 @@
 """Official-source verification, structured extraction & authorized auto-approval gate."""
 import argparse
+from collections import Counter
 import datetime as dt
 import json
 import re
@@ -302,6 +303,10 @@ def run_auto_verify(discovery_path=DEFAULT_DISCOVERY, write_approved=False, now=
         "duplicatesSkipped": dups,
         "pendingReviewCount": len(pending_review),
         "pendingSample": pending_review[:30],
+        "pendingReview": pending_review,
+        "pendingReasonCounts": dict(Counter(reason for item in pending_review for reason in item["reasons"])),
+        "officialDiscoveryCount": len(disc.get("officialDiscoveries", [])),
+        "referenceCandidateCount": len(disc.get("candidates", [])),
     }
     DEFAULT_REVIEW_QUEUE.parent.mkdir(parents=True, exist_ok=True)
     DEFAULT_REVIEW_QUEUE.write_text(json.dumps(queue_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -314,6 +319,7 @@ if __name__ == "__main__":
     ap.add_argument("--write-approved", action="store_true")
     args = ap.parse_args()
     res = run_auto_verify(args.discovery, write_approved=args.write_approved)
+    print("Pending review reasons:", json.dumps(res.get("pendingReasonCounts", {}), ensure_ascii=False, sort_keys=True))
     print(
         f"Auto-Verify: approved={res['autoApprovedCount']} {res['autoApprovedIds']} | "
         f"duplicates={res['duplicatesSkipped']} | pending_review={res['pendingReviewCount']}"

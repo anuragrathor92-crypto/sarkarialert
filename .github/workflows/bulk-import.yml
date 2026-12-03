@@ -37,7 +37,6 @@ jobs:
           python scripts/bulk_import/publish.py --write --prune-expired
           python scripts/bulk_import/build_site.py
       - name: Run unit tests & site integrity checks
-        continue-on-error: true
         run: python -m unittest discover -s scripts/bulk_import -p 'test_*.py'
       - name: Run permanent broken-link checker (internal blocking)
         run: python scripts/bulk_import/verify_links.py --check-internal --skip-external --output import-output/link-verification.json
@@ -123,7 +122,7 @@ jobs:
         env:
           BING_INDEXNOW_KEY: ${{ secrets.BING_INDEXNOW_KEY }}
         run: |
-          python -m unittest discover -s scripts/bulk_import -p 'test_*.py' || true || true || true
+          python -m unittest discover -s scripts/bulk_import -p 'test_*.py'
           python scripts/bulk_import/discover.py --inspect 10 --write-monitor || true
           python scripts/bulk_import/auto_verify.py --write-approved || true
           python scripts/bulk_import/repair_apply_links.py || true
@@ -134,7 +133,7 @@ jobs:
           python scripts/bulk_import/seo_audit.py --strict --output import-output/seo-report.json
       - name: Prepare optional free AI official notice drafts (review only)
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 5
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -144,9 +143,9 @@ jobs:
           GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
           GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GEMINI_FREE_TIER_CONFIRMED: "true"
+          GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-hin tesseract-ocr-eng
           pip install -q pdfplumber
           python scripts/bulk_import/ai_notice_drafts.py
       - name: Commit and push authorized updates to main
