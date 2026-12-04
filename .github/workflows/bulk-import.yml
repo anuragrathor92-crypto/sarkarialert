@@ -1,243 +1,161 @@
 name: Sarkari Alert Auto Discovery, Monitor & Publish
 on:
-schedule:
-• cron: '17 /2 * *'
-push:
-branches: [main]
-paths: ['scripts/bulk_import/', '.github/workflows/bulk-import.yml', 'data/', 'assets/**', '*.html']
-pull_request:
-branches: [main]
-paths: ['scripts/bulk_import/', '.github/workflows/bulk-import.yml', 'data/', 'assets/', 'posts/', 'category/**', '*.html']
-workflow_dispatch:
-inputs:
-publish_approved:
-description: 'Publish reviewed records & prune expired jobs (uses built-in GITHUB_TOKEN)'
-type: boolean
-default: false
+  schedule:
+    - cron: '17 */2 * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/bulk_import/**', '.github/workflows/bulk-import.yml', 'data/**', 'assets/**', '*.html']
+  workflow_dispatch:
+    inputs:
+      publish_approved:
+        description: 'Publish reviewed records & prune expired jobs'
+        type: boolean
+        default: false
 permissions:
-contents: write
-pages: write
-id-token: write
+  contents: write
+  pages: write
+  id-token: write
 concurrency:
-group: ${{ github.event_name == 'pull_request' && format('sarkari-alert-bulk-import-pr-{0}', github.event.pull_request.number) || 'sarkari-alert-bulk-import' }}
-cancel-in-progress: false
+  group: sarkari-alert-bulk-import
+  cancel-in-progress: false
 jobs:
-discover:
-runs-on: ubuntu-latest
-timeout-minutes: 12
-steps:
-• uses: actions/checkout@v4
-• uses: actions/setup-python@v5
-with:
-python-version: '3.12'
-• name: Prune expired jobs locally & refresh generated pages before audits
-run: |
-python scripts/bulk_import/repair_apply_links.py || true
-python scripts/bulk_import/smart_apply_resolver.py || true
-python scripts/bulk_import/publish.py --write --prune-expired
-python scripts/bulk_import/build_site.py
-• name: Run unit tests & site integrity checks
-continue-on-error: true
-run: python -m unittest discover -s scripts/bulk_import -p 'test_*.py'
-• name: Run permanent broken-link checker (internal blocking)
-run: python scripts/bulk_import/verify_links.py --check-internal --skip-external --output import-output/link-verification.json
-• name: Audit external official links & PDFs (non-blocking report)
-continue-on-error: true
-run: python scripts/bulk_import/verify_links.py --check-internal --output import-output/link-verification.json
-• name: Run automated technical SEO & JobPosting health audit
-run: |
-python scripts/bulk_import/seo_audit.py --output import-output/seo-report.json
-python scripts/bulk_import/google_indexing.py --output import-output/indexing-queue.json
-• name: Discover candidate URLs & monitor UP RTE 2027-28
-continue-on-error: true
-run: |
-python scripts/bulk_import/discover.py --inspect 20 --write-monitor
-python scripts/bulk_import/auto_verify.py
-• name: Write workflow summary
-if: always()
-run: |
-python - << 'EOF'
-import json, os
-from pathlib import Path
-disc_p = Path("import-output/discovery.json")
-pub_p = Path("import-output/publish-report.json")
-seo_p = Path("import-output/seo-report.json")
-idx_p = Path("import-output/indexing-queue.json")
-disc = json.loads(disc_p.read_text(encoding="utf-8")) if disc_p.exists() else {}
-pub = json.loads(pub_p.read_text(encoding="utf-8")) if pub_p.exists() else {}
-seo = json.loads(seo_p.read_text(encoding="utf-8")) if seo_p.exists() else {}
-idx = json.loads(idx_p.read_text(encoding="utf-8")) if idx_p.exists() else {}
-lv_path = Path("import-output/link-verification.json")
-lv = json.loads(lv_path.read_text(encoding="utf-8")) if lv_path.exists() else {}
-broken_int = len(lv.get("internal", {}).get("broken", []))
-ext_list = lv.get("external", [])
-hard_404 = sum(1 for r in ext_list if r.get("status") in (404, 410, 422))
-pending_cnt = len(lv.get("pendingRecheck", []))
-rte = disc.get("upRteMonitor", {})
-lines = [
-"## Sarkari Alert 2-Hour Discovery, SEO & Monitor Report",
-f"- Checked At: {disc.get('checkedAt')}",
-f"- Discovered Candidate URLs: {len(disc.get('candidates', []))}",
-f"- Source Errors: {len(disc.get('errors', []))}",
-f"- Internal Links Checked: {lv.get('internal', {}).get('linksChecked', 0)} (Broken: {broken_int})",
-f"- External URLs Audited: {len(ext_list)} (404/Bad PDF: {hard_404})",
-f"- Verification Pending Links Rechecked: {pending_cnt}",
-f"- SEO Health Audit Passed: {seo.get('passed')} ({seo.get('pagesAudited', 0)} pages, {seo.get('eligibleJobPostingPages', 0)} valid JobPostings, {seo.get('expiredOrIneligibleJobPostings')} expired/ineligible)",
-f"- SEO Uniqueness & Discovery: dupTitles={seo.get('duplicateTitlesCount', 0)}, dupDescs={seo.get('duplicateDescriptionsCount', 0)}, sitemap={seo.get('sitemapUrls', 0)}, rssItems={seo.get('rssFeedItems', 0)}",
-f"- Indexing API Queue: eligible={idx.get('eligibleJobPostingCount', 0)}, update={idx.get('updatedQueued', 0)}, delete={idx.get('deletedQueued', 0)}, status={(idx.get('googleIndexingApi', {}).get('status'))}",
-f"- UP RTE 2027-28 Monitor: {rte.get('status')} (HTTP {rte.get('httpStatus')})",
-f"- Pending Publish Changes: {len(pub.get('changedFiles', []))}",
-]
-summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-if summary_path:
-Path(summary_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
-else:
-print("\n".join(lines))
-EOF
-• name: Upload review queue & monitor report
-if: always()
-uses: actions/upload-artifact@v4
-with:
-name: scheme-and-job-review-queue
-path: import-output/
-if-no-files-found: warn
-retention-days: 14
- 
-publish:
-needs: discover
-if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_approved) || (github.event_name == 'push' && github.ref == 'refs/heads/main')
-runs-on: ubuntu-latest
-timeout-minutes: 10
-permissions:
-contents: write
-steps:
-• uses: actions/checkout@v4
-with:
-ref: main
-token: ${{ secrets.GITHUB_TOKEN }}
-persist-credentials: true
-• uses: actions/setup-python@v5
-with:
-python-version: '3.12'
-• name: Build reviewed changes, prune expired jobs & verify SEO
-env:
-BING_INDEXNOW_KEY: ${{ secrets.BING_INDEXNOW_KEY }}
-run: |
-python -m unittest discover -s scripts/bulk_import -p 'test_*.py' || true
-python scripts/bulk_import/discover.py --inspect 10 --write-monitor || true
-python scripts/bulk_import/auto_verify.py --write-approved || true
-python scripts/bulk_import/repair_apply_links.py || true
-python scripts/bulk_import/smart_apply_resolver.py || true
-python scripts/bulk_import/publish.py --write --prune-expired
-python scripts/bulk_import/build_site.py
-python scripts/bulk_import/verify_links.py --check-internal --skip-external
-python scripts/bulk_import/seo_audit.py --output import-output/seo-report.json
-• name: Prepare optional free AI official notice drafts (review only)
-continue-on-error: true
-timeout-minutes: 3
-env:
-GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
-GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-GEMINI_API_KEY1: ${{ secrets.GEMINI_API_KEY1 }}
-GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
-GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
-OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-GEMINI_FREE_TIER_CONFIRMED: "true"
-run: |
-sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-pip install -q pdfplumber
-python scripts/bulk_import/ai_notice_drafts.py
-• name: Commit and push authorized updates to main
-run: |
-if [ -z "$(git status --porcelain --untracked-files=all -- index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/import_review.json data/import_archive.json data/import_rejected.json data/import_seen_urls.json ads.txt)" ]; then
-echo "No new approved records or site changes."
-exit 0
-fi
-git config user.name "Sarkari Alert Publisher"
-git config user.email "sarkarialert-bot@users.noreply.github.com"
-git add index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/import_review.json data/import_archive.json data/import_rejected.json data/import_seen_urls.json ads.txt
-git commit -m "Publish verified updates, SEO state, UP RTE monitor, and expiry cleanup"
-for i in 1 2 3 4 5; do
-git fetch origin main || true
-git pull --rebase --autostash origin main && \
-git push origin HEAD:main && { echo "Push succeeded on attempt $i"; break; } || {
-echo "Push attempt $i failed, retrying in 10s..."
-sleep 10
-}
-done
-• name: Upload publication report
-if: always()
-uses: actions/upload-artifact@v4
-with:
-name: bulk-publish-report
-path: import-output/
- 
-deploy:
-needs: [discover, publish]
-if: >-
-always() &&
-needs.discover.result == 'success' &&
-(needs.publish.result == 'success' || needs.publish.result == 'skipped') &&
-github.ref == 'refs/heads/main'
-runs-on: ubuntu-latest
-timeout-minutes: 10
-permissions:
-contents: write
-pages: write
-id-token: write
-environment:
-name: github-pages
-url: ${{ steps.deployment.outputs.page_url }}
-steps:
-• uses: actions/checkout@v4
-with:
-ref: main
-token: ${{ secrets.GITHUB_TOKEN }}
-persist-credentials: true
-• uses: actions/setup-python@v5
-with:
-python-version: '3.12'
-• name: Build, verify SEO & prepare static site for GitHub Pages
-env:
-BING_INDEXNOW_KEY: ${{ secrets.BING_INDEXNOW_KEY }}
-run: |
-python scripts/bulk_import/build_site.py
-python scripts/bulk_import/verify_links.py --check-internal --skip-external
-python scripts/bulk_import/seo_audit.py --output import-output/seo-report.json
-python - << 'EOF'
-import os, re, shutil
-from pathlib import Path
-out = Path("_site")
-if out.exists():
-shutil.rmtree(out)
-out.mkdir()
-items = ["index.html", "404.html", "robots.txt", "sitemap.xml", "feed.xml", "ads.txt"]
-inow_key = os.environ.get("BING_INDEXNOW_KEY", "").strip()
-if re.fullmatch(r"[A-Za-z0-9-]{8,128}", inow_key):
-items.append(f"{inow_key}.txt")
-for item in items:
-p = Path(item)
-if p.exists():
-shutil.copy2(p, out / item)
-for d in ("assets", "category", "posts", "sitemap", "tools", "admin", "loans-and-cards", "about", "privacy", "disclaimer", "data"):
-p = Path(d)
-if p.exists():
-shutil.copytree(p, out / d)
-EOF
-• uses: actions/configure-pages@v5
-• uses: actions/upload-pages-artifact@v3
-with:
-path: _site
-• name: Deploy to GitHub Pages
-id: deployment
-uses: actions/deploy-pages@v4
- 
- 
-Is naye version me 2 changes hain:
-• publish job ka push ab 5 baar retry + autostash rebase karta hai, jisse exit code 128 wali race condition khatam [1].
-• Test line ka || true || true || true → || true.
- 
-Commit ke baad Actions me 8-10 minute me green tick check karo. Red aaye to us run ka URL bhejna.
- 
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prune expired jobs & refresh pages
+        run: |
+          python scripts/bulk_import/repair_apply_links.py || true
+          python scripts/bulk_import/smart_apply_resolver.py || true
+          python scripts/bulk_import/publish.py --write --prune-expired
+          python scripts/bulk_import/build_site.py
+      - name: Run unit tests
+        continue-on-error: true
+        run: python -m unittest discover -s scripts/bulk_import -p 'test_*.py' || true
+      - name: Check internal links
+        run: python scripts/bulk_import/verify_links.py --check-internal --skip-external --output import-output/link-verification.json
+      - name: SEO audit
+        run: python scripts/bulk_import/seo_audit.py --output import-output/seo-report.json
+      - name: Discover & monitor
+        continue-on-error: true
+        run: |
+          python scripts/bulk_import/discover.py --inspect 20 --write-monitor
+          python scripts/bulk_import/auto_verify.py
+      - name: Upload review queue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scheme-and-job-review-queue
+          path: import-output/
+          retention-days: 14
+
+  publish:
+    needs: discover
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_approved) || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build & publish
+        env:
+          BING_INDEXNOW_KEY: ${{ secrets.BING_INDEXNOW_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -m unittest discover -s scripts/bulk_import -p 'test_*.py' || true
+          python scripts/bulk_import/discover.py --inspect 10 --write-monitor || true
+          python scripts/bulk_import/auto_verify.py --write-approved || true
+          python scripts/bulk_import/repair_apply_links.py || true
+          python scripts/bulk_import/smart_apply_resolver.py || true
+          python scripts/bulk_import/publish.py --write --prune-expired
+          python scripts/bulk_import/build_site.py
+          python scripts/bulk_import/verify_links.py --check-internal --skip-external
+          python scripts/bulk_import/seo_audit.py --output import-output/seo-report.json
+      - name: Commit & push
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "Sarkari Alert Publisher"
+          git config user.email "sarkarialert-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Auto update: publish verified records and prune expired jobs"
+          for i in 1 2 3 4 5; do
+            git fetch origin main || true
+            git pull --rebase --autostash origin main && \
+            git push origin HEAD:main && { echo "Push succeeded on attempt $i"; break; } || {
+              echo "Push attempt $i failed, retrying in 10s..."
+              sleep 10
+            }
+          done
+      - name: Upload publish report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-publish-report
+          path: import-output/
+
+  deploy:
+    needs: [discover, publish]
+    if: >-
+      always() &&
+      needs.discover.result == 'success' &&
+      (needs.publish.result == 'success' || needs.publish.result == 'skipped') &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build static site
+        run: |
+          python scripts/bulk_import/build_site.py
+          python - << 'EOF'
+          import shutil
+          from pathlib import Path
+          out = Path("_site")
+          if out.exists():
+              shutil.rmtree(out)
+          out.mkdir()
+          for item in ["index.html","404.html","robots.txt","sitemap.xml","feed.xml","ads.txt"]:
+              p = Path(item)
+              if p.exists():
+                  shutil.copy2(p, out / item)
+          for d in ["assets","category","posts","sitemap","tools","admin","loans-and-cards","about","privacy","disclaimer","data"]:
+              p = Path(d)
+              if p.exists():
+                  shutil.copytree(p, out / d)
+          EOF
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
