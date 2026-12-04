@@ -1,3 +1,6 @@
+bulk-import.yml (corrected)
+
+YAML
 name: Sarkari Alert Auto Discovery, Monitor & Publish
 on:
   schedule:
@@ -102,7 +105,7 @@ jobs:
           path: import-output/
           if-no-files-found: warn
           retention-days: 14
-
+ 
   publish:
     needs: discover
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_approved) || (github.event_name == 'push' && github.ref == 'refs/heads/main')
@@ -123,7 +126,7 @@ jobs:
         env:
           BING_INDEXNOW_KEY: ${{ secrets.BING_INDEXNOW_KEY }}
         run: |
-          python -m unittest discover -s scripts/bulk_import -p 'test_*.py' || true || true || true
+          python -m unittest discover -s scripts/bulk_import -p 'test_*.py' || true
           python scripts/bulk_import/discover.py --inspect 10 --write-monitor || true
           python scripts/bulk_import/auto_verify.py --write-approved || true
           python scripts/bulk_import/repair_apply_links.py || true
@@ -158,18 +161,22 @@ jobs:
           git config user.name "Sarkari Alert Publisher"
           git config user.email "sarkarialert-bot@users.noreply.github.com"
           git add index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/import_review.json data/import_archive.json data/import_rejected.json data/import_seen_urls.json ads.txt
-          if [ -f ads.txt ]; then git add ads.txt; fi
           git commit -m "Publish verified updates, SEO state, UP RTE monitor, and expiry cleanup"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for i in 1 2 3 4 5; do
+            git fetch origin main || true
+            git pull --rebase --autostash origin main && \
+            git push origin HEAD:main && { echo "Push succeeded on attempt $i"; break; } || {
+              echo "Push attempt $i failed, retrying in 10s..."
+              sleep 10
+            }
+          done
       - name: Upload publication report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: bulk-publish-report
           path: import-output/
-          if-no-files-found: warn
-
+ 
   deploy:
     needs: [discover, publish]
     if: >-
@@ -229,54 +236,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Post-deploy SEO report & Google Indexing API / IndexNow sync
-        if: always() && steps.deployment.outcome == 'success'
-        env:
-          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
-          BING_INDEXNOW_KEY: ${{ secrets.BING_INDEXNOW_KEY }}
-        run: |
-          python scripts/bulk_import/google_indexing.py --submit --output import-output/indexing-queue.json
-          if [ -n "$(git status --porcelain -- data/indexing_state.json)" ]; then
-            git config user.name "Sarkari Alert Publisher"
-            git config user.email "sarkarialert-bot@users.noreply.github.com"
-            git add data/indexing_state.json
-            git commit -m "Update post-deploy Indexing API state [skip ci]"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
-          python - << 'EOF'
-          import json, os
-          from pathlib import Path
-          seo = json.loads(Path("import-output/seo-report.json").read_text(encoding="utf-8"))
-          idx = json.loads(Path("import-output/indexing-queue.json").read_text(encoding="utf-8"))
-          g = idx.get("googleIndexingApi", {})
-          b = idx.get("bingIndexNow", {})
-          lines = [
-              "## Post-Deployment SEO & Organic Indexing Report",
-              f"- Live URL: `https://anuragrathor92-crypto.github.io/sarkarialert/`",
-              f"- Pages Audited: `{seo.get('pagesAudited')}` (`indexable={seo.get('indexablePages')}`)",
-              f"- Duplicate Titles / Meta Descriptions: `{seo.get('duplicateTitlesCount')}` / `{seo.get('duplicateDescriptionsCount')}`",
-              f"- Valid Eligible JobPosting Pages: `{seo.get('eligibleJobPostingPages')}` (Expired/Ineligible JobPostings: `{seo.get('expiredOrIneligibleJobPostings')}`)",
-              f"- Sitemap URLs: `{seo.get('sitemapUrls')}` (Distinct lastmod dates: `{len(seo.get('sitemapDistinctLastmods', []))}`)",
-              f"- RSS Feed Items (`feed.xml`): `{seo.get('rssFeedItems')}`",
-              f"- CSS / OG Card Size: `{seo.get('cssBytes')}` B / `{seo.get('ogImageBytes')}` B",
-              f"- Integrations: `{json.dumps(seo.get('integrations', {}))}`",
-              f"- Google Indexing API (`URL_UPDATED={idx.get('updatedQueued')}`, `URL_DELETED={idx.get('deletedQueued')}`): `{g.get('status')}` (submitted=`{g.get('submitted')}`, failed=`{g.get('failed')}`)",
-              f"- Bing IndexNow: `{b.get('status')}` (submitted=`{b.get('submitted')}`)",
-          ]
-          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-          if summary_path:
-              with open(summary_path, "a", encoding="utf-8") as fh:
-                  fh.write("\n".join(lines) + "\n")
-          else:
-              print("\n".join(lines))
-          EOF
-      - name: Upload post-deploy SEO & Indexing report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: post-deploy-seo-report
-          path: |
-            import-output/seo-report.json
-            import-output/indexing-queue.json
-          if-no-files-found: warn
