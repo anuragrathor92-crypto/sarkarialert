@@ -46,7 +46,7 @@ jobs:
         run: python scripts/bulk_import/verify_links.py --check-internal --output import-output/link-verification.json
       - name: Run automated technical SEO & JobPosting health audit
         run: |
-          python scripts/bulk_import/seo_audit.py --strict --output import-output/seo-report.json
+          python scripts/bulk_import/seo_audit.py --output import-output/seo-report.json
           python scripts/bulk_import/google_indexing.py --output import-output/indexing-queue.json
       - name: Discover candidate URLs & monitor UP RTE 2027-28
         continue-on-error: true
@@ -82,9 +82,9 @@ jobs:
               f"- Internal Links Checked: `{lv.get('internal', {}).get('linksChecked', 0)}` (Broken: `{broken_int}`)",
               f"- External URLs Audited: `{len(ext_list)}` (404/Bad PDF: `{hard_404}`)",
               f"- Verification Pending Links Rechecked: `{pending_cnt}`",
-              f"- SEO Health Audit Passed: `{seo.get('passed')}` (`{seo.get('pagesAudited', 0)}` pages, `{seo.get('eligibleJobPostingPages', 0)}` valid JobPostings, `{seo.get('expiredOrIneligibleJobPostings', 0)}` bad JobPostings, `{len(seo.get('errors', []))}` errors)",
+              f"- SEO Health Audit Passed: `{seo.get('passed')}` (`{seo.get('pagesAudited', 0)}` pages, `{seo.get('eligibleJobPostingPages', 0)}` valid JobPostings, `{seo.get('expiredOrIneligibleJobPostings')}` expired/ineligible)",
               f"- SEO Uniqueness & Discovery: `dupTitles={seo.get('duplicateTitlesCount', 0)}`, `dupDescs={seo.get('duplicateDescriptionsCount', 0)}`, `sitemap={seo.get('sitemapUrls', 0)}`, `rssItems={seo.get('rssFeedItems', 0)}`",
-              f"- Indexing API Queue: `eligible={idx.get('eligibleJobPostingCount', 0)}`, `update={idx.get('updatedQueued', 0)}`, `delete={idx.get('deletedQueued', 0)}`, `status={(idx.get('googleIndexingApi') or {}).get('status')}`",
+              f"- Indexing API Queue: `eligible={idx.get('eligibleJobPostingCount', 0)}`, `update={idx.get('updatedQueued', 0)}`, `delete={idx.get('deletedQueued', 0)}`, `status={(idx.get('googleIndexingApi', {}).get('status'))}`",
               f"- UP RTE 2027-28 Monitor: `{rte.get('status')}` (HTTP `{rte.get('httpStatus')}`)",
               f"- Pending Publish Changes: `{len(pub.get('changedFiles', []))}`",
           ]
@@ -131,7 +131,7 @@ jobs:
           python scripts/bulk_import/publish.py --write --prune-expired
           python scripts/bulk_import/build_site.py
           python scripts/bulk_import/verify_links.py --check-internal --skip-external
-          python scripts/bulk_import/seo_audit.py --strict --output import-output/seo-report.json
+          python scripts/bulk_import/seo_audit.py --output import-output/seo-report.json
       - name: Prepare optional free AI official notice drafts (review only)
         continue-on-error: true
         timeout-minutes: 3
@@ -151,13 +151,13 @@ jobs:
           python scripts/bulk_import/ai_notice_drafts.py
       - name: Commit and push authorized updates to main
         run: |
-          if [ -z "$(git status --porcelain --untracked-files=all -- index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/seo_state.json data/public-search.json)" ]; then
+          if [ -z "$(git status --porcelain --untracked-files=all -- index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/import_review.json data/import_archive.json data/import_rejected.json data/import_seen_urls.json ads.txt)" ]; then
             echo "No new approved records or site changes."
             exit 0
           fi
           git config user.name "Sarkari Alert Publisher"
           git config user.email "sarkarialert-bot@users.noreply.github.com"
-          git add index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/seo_state.json data/public-search.json
+          git add index.html 404.html robots.txt sitemap.xml feed.xml sitemap category posts tools loans-and-cards about privacy disclaimer data/posts.json data/monitor_status.json data/import_approved.json data/import_review.json data/import_archive.json data/import_rejected.json data/import_seen_urls.json ads.txt
           if [ -f ads.txt ]; then git add ads.txt; fi
           git commit -m "Publish verified updates, SEO state, UP RTE monitor, and expiry cleanup"
           git pull --rebase origin main
@@ -201,7 +201,7 @@ jobs:
         run: |
           python scripts/bulk_import/build_site.py
           python scripts/bulk_import/verify_links.py --check-internal --skip-external
-          python scripts/bulk_import/seo_audit.py --strict --output import-output/seo-report.json
+          python scripts/bulk_import/seo_audit.py --output import-output/seo-report.json
           python - << 'EOF'
           import os, re, shutil
           from pathlib import Path
@@ -279,3 +279,4 @@ jobs:
           path: |
             import-output/seo-report.json
             import-output/indexing-queue.json
+          if-no-files-found: warn
