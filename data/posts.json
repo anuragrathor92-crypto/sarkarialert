@@ -3068,60 +3068,6 @@
       "applyInstructions": "आधिकारिक सामान्य भर्ती पोर्टल से आवेदन करें: पोर्टल खुलने पर विज्ञापन संख्या ICDS-Ghazipur-Worker-18Nov2026 चुनें, OTR/पंजीकरण लॉगिन करें और 2026-12-09 तक आवेदन सबमिट करें।"
     },
     {
-      "id": "ssc-steno-grade-c-ldce-2026",
-      "title": "SSC Grade 'C' Stenographers LDCE 2026 – 320 Departmental Posts",
-      "category": "latest-jobs",
-      "department": "SSC",
-      "qualification": "Departmental",
-      "noticeId": "4/12/2026-CONF-5",
-      "vacancies": 320,
-      "noticeDate": "2026-11-17",
-      "startDate": "2026-11-17",
-      "lastDate": "2026-12-08",
-      "deadline": "2026-12-08T23:00:00+05:30",
-      "notificationUrl": "https://ssc.gov.in/",
-      "applyUrl": "https://ssc.gov.in/login",
-      "officialUrl": "https://ssc.gov.in/",
-      "summary": "SSC ने केंद्र सरकार के सेवारत ग्रेड 'D' आशुलिपिकों के लिए Grade 'C' Stenographers LDCE 2026 (320 पद) की अधिसूचना जारी की है।",
-      "rows": [
-        [
-          "Notice No.",
-          "4/12/2026-CONF-5 (Departmental LDCE)"
-        ],
-        [
-          "Total tentative vacancies",
-          "320 Posts across CSSS, RBSSS, AFHQ, IFS(B), ECI, CVC"
-        ],
-        [
-          "Application dates",
-          "17 November – 8 December 2026 (11:00 PM)"
-        ],
-        [
-          "Departmental forwarding last date",
-          "22 December 2026"
-        ],
-        [
-          "Tentative CBT exam",
-          "February – March 2027"
-        ],
-        [
-          "Eligibility",
-          "Serving regular Stenographer Grade 'D' employees in participating cadres (not open to fresh external candidates)"
-        ]
-      ],
-      "verified": true,
-      "verifiedOn": "2026-11-26",
-      "publishedDate": "2026-11-26",
-      "applicationStatus": "OPEN",
-      "type": "official-notice",
-      "applyLabel": "Official SSC Candidate Portal",
-      "applyLinkType": "DIRECT_APPLICATION_FORM",
-      "locationLocality": "New Delhi",
-      "locationRegion": "Delhi",
-      "eligibilityHi": "न्यूनतम योग्यता: Departmental। आयु सीमा व आरक्षण शर्तें SSC के आधिकारिक विज्ञापन (4/12/2026-CONF-5) में सत्यापित करें।",
-      "applyInstructions": "आधिकारिक सामान्य भर्ती पोर्टल से आवेदन करें: पोर्टल खुलने पर विज्ञापन संख्या 4/12/2026-CONF-5 चुनें, OTR/पंजीकरण लॉगिन करें और 2026-12-08 तक आवेदन सबमिट करें।"
-    },
-    {
       "id": "bel-deputy-manager-senior-engineer-2026",
       "title": "BEL Deputy Manager & Senior Engineer Recruitment 2026 – 17 Posts",
       "category": "latest-jobs",
@@ -5314,7 +5260,8 @@
     "becil-recruitment-payroll-noida-567-2026",
     "bihar-vidhan-sabha-jsa-attendant-2026",
     "dvc-executive-trainee-gate-2025-2026",
-    "nta-aissee-2027"
+    "nta-aissee-2027",
+    "ssc-steno-grade-c-ldce-2026"
   ],
-  "archivedExpiredCount": 54
+  "archivedExpiredCount": 55
 }
