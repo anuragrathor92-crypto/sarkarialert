@@ -3068,47 +3068,6 @@
       "applyInstructions": "आधिकारिक सामान्य भर्ती पोर्टल से आवेदन करें: पोर्टल खुलने पर विज्ञापन संख्या ICDS-Ghazipur-Worker-18Nov2026 चुनें, OTR/पंजीकरण लॉगिन करें और 2026-12-09 तक आवेदन सबमिट करें।"
     },
     {
-      "id": "bel-deputy-manager-senior-engineer-2026",
-      "title": "BEL Deputy Manager & Senior Engineer Recruitment 2026 – 17 Posts",
-      "category": "latest-jobs",
-      "department": "BEL",
-      "qualification": "Graduate",
-      "noticeId": "BEL-DM-SE-2026",
-      "vacancies": 17,
-      "startDate": "2026-11-25",
-      "lastDate": "2026-12-08",
-      "deadline": "2026-12-08T23:59:00+05:30",
-      "notificationUrl": "https://www.bel-india.in/",
-      "applyUrl": "https://www.bel-india.in/",
-      "officialUrl": "https://www.bel-india.in/",
-      "summary": "भारत इलेक्ट्रॉनिक्स लिमिटेड (BEL) ने Deputy Manager (E-IV) एवं Senior Engineer (E-III) के 17 पदों के लिए 8 दिसंबर 2026 तक आवेदन आमंत्रित किए हैं।",
-      "rows": [
-        [
-          "Total vacancies",
-          "17 Posts (E-III & E-IV Grades)"
-        ],
-        [
-          "Application window",
-          "25 November – 8 December 2026"
-        ],
-        [
-          "Eligibility",
-          "Relevant B.E./B.Tech degree + prescribed experience per official BEL notice"
-        ]
-      ],
-      "verified": true,
-      "verifiedOn": "2026-11-26",
-      "publishedDate": "2026-11-26",
-      "applicationStatus": "OPEN",
-      "type": "official-notice",
-      "applyLabel": "Official BEL Careers Portal",
-      "applyLinkType": "GENERAL_RECRUITMENT_PORTAL",
-      "locationLocality": "Bengaluru",
-      "locationRegion": "Karnataka",
-      "eligibilityHi": "न्यूनतम योग्यता: Graduate। आयु सीमा व आरक्षण शर्तें BEL के आधिकारिक विज्ञापन (BEL-DM-SE-2026) में सत्यापित करें।",
-      "applyInstructions": "आधिकारिक सामान्य भर्ती पोर्टल से आवेदन करें: पोर्टल खुलने पर विज्ञापन संख्या BEL-DM-SE-2026 चुनें, OTR/पंजीकरण लॉगिन करें और 2026-12-08 तक आवेदन सबमिट करें।"
-    },
-    {
       "id": "gims-noida-staff-nurse-2026",
       "title": "GIMS Greater Noida Staff Nurse CBT Exam Date & Admit Card 2026 (3 Dec)",
       "category": "admit-card",
@@ -5261,7 +5220,8 @@
     "bihar-vidhan-sabha-jsa-attendant-2026",
     "dvc-executive-trainee-gate-2025-2026",
     "nta-aissee-2027",
-    "ssc-steno-grade-c-ldce-2026"
+    "ssc-steno-grade-c-ldce-2026",
+    "bel-deputy-manager-senior-engineer-2026"
   ],
-  "archivedExpiredCount": 55
+  "archivedExpiredCount": 56
 }
